@@ -1,6 +1,11 @@
-<!doctype html><html lang="ko">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>2026-12-02 멀티모달 SAE 진행 상황 공유</title>
-<style>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>2026-12-02 진행 상황 공유</title>
+  <style>
     :root { --accent:#750014; --ink:#1a1d21; --muted:#4f5660; --line:#d9dde2; }
     * { box-sizing:border-box; margin:0; padding:0; }
     body { font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Arial,sans-serif; background:#eef0f2; color:var(--ink); overflow:hidden; letter-spacing:-.02em; }
@@ -39,486 +44,638 @@
     .research-block h3 { font-size:25px; margin-bottom:12px; }
     .research-block p { font-size:23px; line-height:1.6; }
     .research-block p + p { margin-top:10px; }
+    /* Reused from the 2026-09-16 presentation, slide 4. */
+.imported-related-work{position:absolute;inset:0;padding:52px 60px;background:linear-gradient(145deg,rgba(255,255,255,.99),rgba(244,246,248,.97));border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.07);visibility:hidden;opacity:0;pointer-events:none;display:flex;flex-direction:column;overflow:hidden}
+.imported-related-work::before{content:"";position:absolute;left:60px;right:60px;top:26px;height:3px;background:linear-gradient(90deg,var(--accent),transparent 70%);opacity:.85}
+.imported-related-work .eyebrow{font-family:"SF Mono",ui-monospace,Menlo,monospace;color:var(--accent);font-size:13px;letter-spacing:.14em;font-weight:600;margin-bottom:12px}
+.imported-related-work h2{font-size:37px;line-height:1.22;letter-spacing:-.035em;font-weight:720;margin-bottom:24px}
+.imported-related-work .content{flex:1;min-height:0;position:relative}
+.imported-related-work footer{position:absolute;left:60px;right:60px;bottom:33px;font-size:14px;color:#69727c;letter-spacing:-.01em;line-height:1.4}
+.imported-related-work footer a{border-bottom:1px solid #b9bec5}
+.imported-related-work .figma-figure{display:block;object-fit:contain;width:100%;mix-blend-mode:multiply}
+.imported-related-work .method{height:274px;margin:30px 0 20px}
+.imported-related-work .method-steps{display:flex;gap:50px;margin-top:7px}
+.imported-related-work .method-steps p{flex:1;display:flex;flex-direction:column;gap:10px;font-size:24px}
+.imported-related-work .method-steps b{color:var(--accent);font-size:20px}
+.imported-related-work .small-definition{font-size:21px;color:var(--muted);line-height:1.5}
+.imported-related-work .speaker-notes{display:none}
+.imported-related-work{transition:opacity .18s ease}
+.imported-related-work .content{height:auto}
+.imported-related-work.active{visibility:visible;opacity:1;pointer-events:auto}
+.imported-related-work .method-steps p{line-height:1.4}
+.imported-related-work a{color:inherit;text-decoration:none}
 
-.slide:not(.title-slide){display:flex;flex-direction:column;padding:45px 61px 32px}
-.eyebrow{margin-bottom:9px;font-size:16px;letter-spacing:.025em}
-h2{font-size:38px;line-height:1.22;margin:0 0 16px;word-break:keep-all}
-.lead{font-size:22px;line-height:1.48;color:#39434a;margin-bottom:16px;max-width:1130px}
-.material{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
-.material .plot{display:block;object-fit:contain;max-width:100%;width:100%;height:100%;min-height:0;align-self:center}
-.cols{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-.cols>div+div{border-left:1px solid var(--line);padding-left:38px}
-.item+.item{margin-top:20px}.item p{font-size:22px;line-height:1.56}.item h3,.road h3{font-size:26px;font-weight:680;color:var(--accent);margin:0 0 7px}
-.interpret{padding:13px 0 0;border-top:2px solid #c6b0b5;font-size:23px;font-weight:620;line-height:1.48;margin-top:16px;word-break:keep-all}
-footer{color:#596570;font-size:15px;line-height:1.42;margin-top:11px;word-break:keep-all}a{color:#752139;text-underline-offset:.17em}
-table{width:100%;border-collapse:collapse;font-size:22px;line-height:1.34;font-variant-numeric:tabular-nums;text-align:right;word-break:keep-all}
-th{font-weight:650;color:#5b2331;background:#f3eaf0;border-top:2px solid #8c4255}th,td{padding:14px 13px;border-bottom:1px solid #d6dce0}td:first-child,th:first-child{text-align:left}td b{color:var(--accent)}p b{font-weight:670}
-.formula{background:#f0f1f2;padding:18px 22px;font-size:23px;margin-top:22px;line-height:1.5}.formula span{font-size:20px;color:#44505a}
-.stats{display:flex;gap:30px;margin-top:20px}.stats>div{display:flex;flex-direction:column}.stats strong{font-size:38px;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.25}.stats span{font-size:18px;color:#505b64;line-height:1.4}
-.road{list-style:none;padding:0}.road li{display:flex;align-items:flex-start;gap:23px;padding:18px 0;border-top:1px solid var(--line)}.road li>b{color:var(--accent);font-size:29px;min-width:22px}.road p{font-size:22px;line-height:1.45}
-.coverdate{font-size:23px;color:var(--accent);margin-bottom:22px}.coversub{font-size:27px;color:#515b65;margin-top:26px}
-.photos{display:grid;grid-template-columns:90px repeat(4,1fr);grid-template-rows:25px repeat(2,minmax(0,1fr));gap:8px 9px;text-align:center;align-self:center;width:100%;height:100%;min-height:0}
-.photos>b{font-size:18px}.photos figure{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:0}
-.photograph{width:auto;height:auto;min-height:0;max-height:calc(100% - 21px);max-width:100%;object-fit:contain}
-figcaption{font-size:15px;line-height:20px;font-variant-numeric:tabular-nums;color:#3f4a52}.rowhead{align-self:center;text-align:left;font-size:24px;color:var(--accent)}.rowhead small{display:block;font-size:14px;color:#58646c;line-height:1.42}
-@media print{.slide{break-inside:avoid}.slide:last-child{break-after:auto}}
+    /* Original related-work slide from 2026-10-06, page 3. */
+.imported-related-work .literature{margin-top:-2px}
+.imported-related-work .literature a{display:grid;grid-template-columns:282px 1fr;column-gap:24px;row-gap:7px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.imported-related-work .literature a:first-child{padding-top:11px}
+.imported-related-work .literature .citation{grid-row:1/3;color:var(--accent);font-size:20px;align-self:center;font-weight:600;letter-spacing:-.015em}
+.imported-related-work .literature strong{font-size:23px;font-weight:580}
+.imported-related-work .literature-focus{font-size:23px;color:var(--accent);font-weight:600;margin-top:27px;line-height:1.5}
+.imported-related-work .literature small{font-size:16px;color:var(--muted);letter-spacing:0}
+.imported-related-work .literature a:hover strong{text-decoration:underline}
+.imported-related-work .literature a{display:grid;grid-template-columns:270px 1fr;gap:22px;padding:17px 0;align-items:center}
+.imported-related-work .literature .citation{grid-row:auto;font-size:19px}
+.imported-related-work .literature strong{font-size:21px;line-height:1.4}
+.imported-related-work .literature-focus{margin-top:22px;font-size:23px;line-height:1.5}
+.imported-related-work .review-label{display:block;font-size:17px;color:var(--muted);margin-bottom:8px;font-weight:500}
+.imported-related-work .limitation-questions{padding-left:30px;font-size:21px;line-height:1.45;font-weight:600}
+.imported-related-work .limitation-questions li+li{margin-top:13px}
+
+    /* Research questions reused from 2026-10-06, page 4. */
+.research-questions .content{padding-top:20px}
+.research-questions .rq-item{padding:20px 0 34px}
+.research-questions .rq-item+.rq-item{border-top:1px solid var(--line);padding-top:34px}
+.research-questions .rq-item h3{font-size:26px;color:var(--accent);margin-bottom:18px;font-weight:650}
+.research-questions .rq-item p{font-size:28px;line-height:1.65;word-break:keep-all}
+.research-questions .rq-item .rq-footnote{font-size:19px;line-height:1.5;color:var(--muted);margin-top:18px}
+.research-questions .rq-item sup{font-size:18px;color:var(--accent)}
+.research-questions{padding:52px 60px}
+.research-questions h2{font-size:37px;line-height:1.22;margin-bottom:24px}
+.research-questions .eyebrow{font-family:"SF Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em}
+.research-questions .content{height:auto}
+.research-questions .speaker-notes{display:none}
+
+    .discussion-slide h2 { font-size:37px; margin-bottom:32px; }
+    .discussion-section { padding:24px 0 28px; }
+    .discussion-section + .discussion-section { border-top:1px solid var(--line); padding-top:28px; }
+    .discussion-section h3 { font-size:28px; font-weight:700; margin-bottom:18px; }
+    .discussion-section ul { padding-left:27px; }
+    .discussion-section li { padding-left:4px; font-size:22px; line-height:1.6; word-break:keep-all; }
+    .discussion-section li + li { margin-top:13px; }
+
+    .evaluation-overview h2 { font-size:35px; margin-bottom:14px; }
+    .evaluation-overview .eval-lead { font-size:23px; margin-bottom:22px; }
+    .evaluation-overview .eval-layout { display:grid; grid-template-columns:760px 1fr; gap:30px; align-items:start; }
+    .evaluation-overview svg { width:760px; height:430px; }
+    .evaluation-overview .axis-note { padding:18px 0; border-top:2px solid var(--line); }
+    .evaluation-overview .axis-note h3 { font-size:23px; margin-bottom:10px; }
+    .evaluation-overview .axis-note p { font-size:21px; line-height:1.55; }
+    .evaluation-overview .plot-note { font-size:17px; color:var(--muted); margin-top:6px; }
+    .evaluation-overview .source-note { font-size:14px; color:var(--muted); margin-top:8px; }
+    .evaluation-overview .source-note a { color:inherit; }
+
+
+    .method-summary {padding:42px 44px 30px;}
+    .method-summary::before {left:44px;right:44px;}
+    .method-summary .eyebrow {font-size:13px;line-height:1.6;}
+    .method-summary h2 {font-size:32px;margin-bottom:17px;}
+    .method-summary .method-lead {font-size:22px;line-height:1.5;margin-bottom:20px;}
+    .method-summary h3 {font-size:23px;margin-bottom:10px;}
+    .method-summary p {font-size:21px;line-height:1.5;}
+    .method-summary .method-foot {font-size:12px;line-height:1.45;color:var(--muted);margin-top:14px;}
+    .method-summary .method-foot a {color:inherit;text-underline-offset:2px;}
+    .method-summary .speaker-notes {display:none;}
+    .method-summary .katex {font-size:1.08em;}
+    .method-family-table {width:100%;border-collapse:collapse;table-layout:fixed;font-size:18px;line-height:1.4;}
+    .method-family-table th {text-align:left;background:#edf0f3;padding:10px 12px;border-bottom:2px solid var(--line);font-weight:700;}
+    .method-family-table td {padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;}
+    .method-family-table th:first-child {width:23%;}
+    .method-family-table th:nth-child(2) {width:28%;}
+    .method-family-table .ours td {background:#f7edef;}
+    .method-family-table small {display:block;font-size:15px;color:var(--muted);margin-top:3px;}
+    .method-invariance {display:grid;grid-template-columns:1.05fr 1fr;gap:25px;align-items:center;margin-top:16px;}
+    .method-invariance .invariance-math {font-size:25px;line-height:1.65;}
+    .method-invariance p {font-size:19px;}
+    .slide.mapping-recall .method-lead {margin-bottom:20px;}
+    .mapping-recall-grid {display:grid;grid-template-columns: 0.86fr 1.3fr;gap:32px;align-items:center;}
+    .mapping-recall-copy h3 {font-size:23px;margin:0 0 10px;}
+    .mapping-recall-copy h3:not(:first-child) {margin-top:24px;}
+    .mapping-recall-copy p {font-size:21px;line-height:1.55;margin:0;}
+    .mapping-recall-visual {background:#faf8f9;border:1px solid #e7dce0;border-radius:12px;padding:18px 16px;}
+    .mapping-recall-diagram {display:block;width:100%;height:340px;}
+    .mapping-recall-diagram text {font-family:Arial,"Apple SD Gothic Neo",sans-serif;font-size:10px;fill:#4b4650;}
+    .mapping-recall-diagram .diagram-head {font-size:11px;font-weight:700;fill:#750014;}
+    .mapping-recall-diagram .diagram-note {font-size:9px;fill:#776d74;}
+    .mapping-recall-score {display:flex;gap:30px;align-items:center;margin-top:22px;padding:17px 22px;background:#f6edf0;border-left:4px solid #750014;}
+    .mapping-recall-score > div {font-size:31px;flex-shrink:0;}
+    .mapping-recall-score p {font-size:20px;line-height:1.5;margin:0;}
+    .method-family-table td {padding-block:8px;}
+    .result-slide {padding:41px 50px 18px;}
+    .result-slide .eyebrow {margin-bottom:3px;}
+    .result-slide h2 {margin-bottom:7px;}
+    .results-notes ul {padding-left:21px;list-style:disc;}
+    .results-notes p, .results-notes li {font-size:16px;line-height:1.4;color:var(--muted);}
+    .results-notes .pool-note {padding-left:86px;}
+    .results-chart {display:block;width:100%;height:408px;margin:4px 0;}
+    #s10 .results-chart {height:400px;}
+    #s10:has(.takeaway-overlay:not([hidden])) .results-chart {height:335px;}
+    .results-notes .mapping-direction {font-size:15px;}
+    .result-slide .query-note {font-size:15px;color:var(--muted);margin-top:7px;}
+
+    .concept-results {padding:42px 50px 24px;}
+    .concept-results .eyebrow {margin-bottom:3px;}
+    .concept-results h2 {margin-bottom:7px;}
+    .concept-results .scope {font-size:19px;margin-bottom:15px;}
+    #s12 .scope {margin-bottom:4px;}
+    .metric-definitions {padding-left:24px;margin:0 0 10px;font-size:18px;line-height:1.45;}
+    #s12 .metric-definitions + table :is(th, td) {padding-block:3px;}
+    .concept-results table {border-collapse:collapse;width:100%;table-layout:fixed;font-size:18px;line-height:1.22;font-variant-numeric:tabular-nums;}
+    .concept-results th, .concept-results td {padding:5px 12px;border-bottom:1px solid var(--line);text-align:right;}
+    .concept-results thead th {background:#edf0f3;font-size:17px;font-weight:650;}
+    .concept-results th:first-child {text-align:left;width:31%;}
+    .concept-results .rule-below > * {border-bottom:3px solid #818991;}
+    .concept-results .rule-above > * {border-top:3px solid #818991;}
+    .concept-results tbody th {font-weight:450;}
+    .concept-results td {white-space:nowrap;}
+    .concept-results .relative {font-size:calc(1em - 3pt);font-weight:400;}
+    .concept-results .gain {color:#ae352c;}
+    .concept-results .drop {color:#245ca5;}
+    .concept-results .equal {color:var(--muted);}
+    .retrieval-results {padding:39px 44px 22px;}
+    .retrieval-results table colgroup:first-child col {width:24%;}
+    .retrieval-results tbody th {white-space:nowrap;}
+    .retrieval-results table :is(th,td) {padding:5px 4px;text-align:center;}
+    .retrieval-results tbody th, .retrieval-results thead th[rowspan] {text-align:left;padding-left:10px;}
+    .retrieval-results table th:first-child {width:auto;}
+    .retrieval-results thead tr:first-child th[rowspan] {width:24%;}
+    .retrieval-results thead tr:nth-child(2) th {text-align:center;padding-left:4px;}
+    .retrieval-results thead tr:nth-child(2) th {font-size:15px;}
+    .retrieval-results th[scope="colgroup"], .retrieval-results td:nth-child(2), .retrieval-results td:nth-child(7), .retrieval-results thead tr:nth-child(2) :is(:first-child,:nth-child(6)) {border-left:1px solid #b9c0c8;}
+    .retrieval-results tbody :is(:nth-child(6),:nth-child(11)) {background:#edf0f36b;}
+    .mixing-results {padding:36px 50px 16px;}
+    .mixing-results .metric-definitions {margin:0 0 12px;line-height:1.5;}
+    .mixing-results tbody :is(th,td) {padding-block:4px;}
+    .mixing-results table colgroup:first-child {width:29%;}
+    .mixing-results table :is(th,td):not([scope="row"]) {text-align:center;}
+    .mixing-results thead th {padding-block:4px;}
+    .mixing-results thead tr:first-child th:first-child {width:auto;text-align:left;}
+    .mixing-results thead tr:nth-child(2) th:first-child {width:auto;}
+    .mixing-results thead th[scope="colgroup"], .mixing-results thead tr:nth-child(2) th:nth-child(odd), .mixing-results td:nth-child(even) {border-left:1px solid var(--line);}
+    .concept-results .metric-note {margin-top:11px;color:var(--muted);font-size:16px;}
+    .benchmark-slide { padding:40px 44px 30px; }
+    .benchmark-slide h2 { font-size:33px; margin-bottom:16px; }
+    .benchmark-lead { font-size:22px; line-height:1.5; margin-bottom:22px; }
+    .benchmark-columns { display:grid; grid-template-columns:1fr 1fr; gap:34px; }
+    .benchmark-columns > div + div { border-left:1px solid var(--line); padding-left:34px; }
+    .benchmark-columns h3 { font-size:25px; margin-bottom:10px; }
+    .benchmark-columns p { font-size:20px; line-height:1.5; margin-bottom:12px; }
+    .benchmark-scope { margin-top:22px; padding-top:15px; border-top:1px solid var(--line); font-size:18px; line-height:1.5; }
+    .benchmark-source { margin-top:16px; font-size:14px; line-height:1.5; color:var(--muted); }
+    .benchmark-source a { color:inherit; }
+    .benchmark-visual .benchmark-lead { font-size:21px; margin-bottom:17px; }
+    .benchmark-visual .benchmark-columns { gap:28px; }
+    .benchmark-visual .benchmark-columns > div + div { padding-left:28px; }
+    .benchmark-visual .benchmark-columns h3 { font-size:24px; margin-bottom:9px; }
+    .benchmark-visual figure { margin:0; }
+    .benchmark-sample { width:100%; height:238px; display:block; object-fit:contain; background:#edf0f2; }
+    .benchmark-labels { display:flex; justify-content:space-between; gap:10px; padding:11px 0 9px; border-bottom:1px solid var(--line); font-size:18px; line-height:1.4; }
+    .benchmark-labels strong { color:var(--accent); }
+    .benchmark-visual .benchmark-columns .benchmark-explain { font-size:19px; line-height:1.45; margin:10px 0 0; }
+    .benchmark-visual .benchmark-scope { font-size:18px; margin-top:17px; padding-top:12px; }
+    .benchmark-visual .benchmark-source { font-size:13px; margin-top:12px; }
+    #s11 .benchmark-columns { grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px; }
+    #s11 .benchmark-columns > div + div { padding-left:22px; }
+    #s11 .benchmark-columns h3 { margin-bottom:4px; }
+    #s11 .benchmark-kind { font-size:18px; color:var(--muted); margin:0 0 12px; }
+    #s11 .benchmark-sample { height:195px; }
+    #s11 .benchmark-labels { display:block; font-size:17px; min-height:62px; line-height:1.5; }
+    #s11 .benchmark-labels span { display:block; }
+    #s11 .benchmark-columns .benchmark-explain { font-size:18px; line-height:1.5; }
+    #s11 .stuff-images { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    #s11 .stuff-images figure { position:relative; }
+    #s11 .stuff-image-label { position:absolute; bottom:0; left:0; right:0; background:#ffffffed; text-align:center; font-size:14px; line-height:1.5; }
+    #s11 .annotation-dot { display:inline-block; width:10px; height:10px; margin-right:5px; }
+    #s11 .benchmark-scope { margin-top:15px; }
+    #s11 .benchmark-source { font-size:12px; margin-top:10px; line-height:1.4; }
+    #s11 .benchmark-columns { grid-template-columns:1fr 1fr; gap:32px; }
+    #s11 .benchmark-columns > div + div { padding-left:32px; }
+    #s11 .benchmark-kind { font-size:17px; min-height:26px; margin-bottom:12px; }
+    #s11 .benchmark-sample { height:210px; }
+    #s11 .benchmark-labels { display:flex; justify-content:flex-start; gap:26px; min-height:0; padding:10px 0; }
+    #s11 .benchmark-explain { margin-top:12px; }
+    #s11 .vg-example { font-size:25px; line-height:1.45; color:var(--accent); border-left:3px solid var(--accent); padding:10px 0 10px 17px; margin:5px 0 8px; }
+    #s11 .vg-translation { font-size:17px; color:var(--muted); margin:0 0 15px 20px; }
+    #s11 .vg-concept-table { border-collapse:collapse; width:100%; font-size:17px; line-height:1.45; }
+    #s11 .vg-concept-table th { text-align:left; color:var(--muted); font-weight:600; border-bottom:1px solid var(--line); padding:7px 8px; }
+    #s11 .vg-concept-table td { padding:7px 8px; border-bottom:1px solid var(--line); }
+    #s11 .vg-concept-table td:first-child { width:100px; white-space:nowrap; }
+    #s11 .benchmark-scope { font-size:18px; margin-top:12px; }
+    #s11 .benchmark-source { font-size:12px; line-height:1.5; }
+    #s11 .benchmark-prior { font-size:17px; white-space:nowrap; }
+    #s11 .benchmark-prior a { color:inherit; text-decoration:underline; }
+    .retrieval-slide {padding:42px 44px 32px;}
+    .retrieval-slide::before {left:44px;right:44px;}
+    .retrieval-slide h2 {font-size:32px;margin-bottom:17px;}
+    .retrieval-slide .retrieval-lead {font-size:21px;line-height:1.5;margin-bottom:24px;}
+    .retrieval-slide strong {font-weight:730;}
+    .retrieval-source {font-size:12px!important;line-height:1.5!important;color:var(--muted);margin-top:14px;}
+    .retrieval-source a {color:inherit;text-underline-offset:2px;}
+    .retrieval-sample-grid {display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;}
+    .retrieval-sample {border-top:1px solid var(--line);padding-top:12px;}
+    .retrieval-sample h3 {font-size:23px;margin-bottom:9px;}
+    .retrieval-sample-body {display:grid;grid-template-columns:175px 1fr;gap:16px;}
+    .retrieval-sample figure {margin:0;}
+    .retrieval-sample img {width:175px;height:135px;object-fit:contain;background:#edf0f2;display:block;}
+    .retrieval-sample figcaption {font-size:11px;color:var(--muted);margin-top:4px;line-height:1.3;}
+    .retrieval-sample blockquote {font-size:17px;line-height:1.4;color:var(--accent);margin:0 0 8px;}
+    .retrieval-sample p {font-size:18px;line-height:1.4;}
+    .retrieval-sample .sample-setting {font-size:15px;color:var(--muted);margin-top:8px;}
+    #s15 .retrieval-lead {margin-bottom:12px;}
+    #s15 .retrieval-notes {font-size:16px;line-height:1.45;margin-top:10px;border-top:1px solid var(--line);padding-top:12px;}
+    #s15 .retrieval-source {margin-top:9px;font-size:11px!important;}
+    #s11.benchmark-slide, #s15.retrieval-slide {padding-bottom:12px;}
+
+    /* Slide 9: click-to-explain comparisons, positioned in chart coordinates. */
+    :is(#s9,#s10,#s12,#s13,#s14,#s16) .takeaway-tabs {display:flex;gap:22px;align-items:center;height:28px;margin:0 0 2px;position:relative;z-index:12;}
+    :is(#s9,#s10,#s12,#s13,#s14,#s16) .takeaway-tabs button {font-size:15px;color:#000;font-weight:700;border:0;border-radius:0;background:transparent;padding:2px 0;border-bottom:2px solid transparent;}
+    :is(#s9,#s10,#s12,#s13,#s14,#s16) .takeaway-tabs button[aria-pressed="true"] {color:#000;border-bottom-color:#1365ba;font-weight:700;}
+    #s9 .results-chart {height:378px;}
+    :is(#s9,#s10,#s12,#s13,#s14,#s16) .takeaway-overlay {position:absolute;inset:0;z-index:10;background:rgba(70,78,86,.24);border-radius:22px;}
+    :is(#s9,#s10,#s12,#s13,#s14,#s16) .takeaway-overlay[hidden] {display:none;}
+    :is(#s9,#s10,#s12,#s13,#s14,#s16) .takeaway-highlight {position:absolute;border:3px solid #1673cf;border-radius:4px;background:transparent;pointer-events:none;}
+    :is(#s9,#s10,#s12,#s13,#s14,#s16) .takeaway-copy {position:absolute;left:70px;right:70px;bottom:16px;background:#e5e8eb;padding:16px 20px 12px;}
+    :is(#s9,#s10,#s12,#s13,#s14,#s16) .takeaway-copy h3 {font-size:26px;color:#145b9f;margin:0 0 8px;}
+    :is(#s9,#s10,#s12,#s13,#s14,#s16) .takeaway-copy ul {padding-left:25px;margin:0;}
+    :is(#s9,#s10,#s12,#s13,#s14,#s16) .takeaway-copy li {font-size:23px;line-height:1.43;margin:5px 0;}
+    :is(#s9,#s10,#s12,#s13,#s14,#s16) .takeaway-close {position:absolute;right:24px;top:20px;font-size:16px;padding:4px 10px;}
+    @media print {:is(#s9,#s10,#s12,#s13,#s14,#s16) .takeaway-tabs,:is(#s9,#s10,#s12,#s13,#s14,#s16) .takeaway-overlay {display:none!important;}}
+
+    .table-heading {display:flex;align-items:baseline;gap:32px;}
+    .table-heading h2 {flex-shrink:0;}
+    .concept-results:has(.takeaway-overlay:not([hidden])) :is(.scope,.metric-note,.metric-definitions) {display:none;}
+    .concept-results:has(.takeaway-overlay:not([hidden])) table :is(th,td) {padding-block:3px;}
+    #s17 .discussion-section {padding-block:16px;}
+    #s17 .discussion-section ul ul {list-style-type:circle;margin-top:3px;}
+    #s17 .discussion-section ul ul li {font-size:20px;}
+  </style>
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+<style>.reg-slide{padding-top:45px}.reg-slide h2{margin-bottom:16px}.reg-slide p{font-size:19px;line-height:1.4;margin:9px 0}.reg-slide h3{font-size:22px;margin:14px 0 5px}.reg-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:13px 0 19px}.reg-grid>div{border:1px solid #ccd4da;border-radius:8px;padding:5px 16px 10px}.reg-grid.amp>div:first-child{background:#edf4ff;border-color:#6792c7}.reg-grid.ev>div:last-child{background:#fff1f1;border-color:#cd8686}.reg-eq{font-size:21px;margin:13px 0}.reg-slide .reg-note{font-size:17px;margin-top:13px}</style><style>.sparse-pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}.sparse-compare h3{font-size:21px}.sparse-compare table{font-size:17px}.sparse-compare th,.sparse-compare td{padding:13px 5px}.sparse-pair th:first-child{width:38%}.sparse-compare .sparse-search{table-layout:auto}.sparse-search th:first-child{width:auto}.sparse-search thead th{text-align:center;font-size:15px}.sparse-search tbody th{white-space:nowrap}</style><style>
+.sparse-search thead tr:first-child th:nth-child(n+2),
+.sparse-search thead tr:nth-child(2) th:is(:nth-child(1),:nth-child(6)),
+.sparse-search tbody tr > :is(:nth-child(2),:nth-child(7),:nth-child(12)){border-left:2px solid #9aa4ad}
+.sparse-search thead tr:nth-child(2) th:is(:nth-child(5),:nth-child(10)),
+.sparse-search tbody tr > :is(:nth-child(6),:nth-child(11)){border-left:1px solid #c6cdd3}
+.sparse-compare .relative.gain{color:#aa2837}.sparse-compare .relative.drop{color:#26629c}
+</style><style>#energy-retention .retention-scores td,#energy-retention .retention-scores th{padding:3px 8px}#energy-retention .retention-scores small{line-height:1.1}</style><style>
+    .agenda-slide h2 { margin-bottom:16px; }
+    .agenda-lead { font-size:23px; line-height:1.55; margin-bottom:28px; }
+    .agenda-list { list-style:none; }
+    .agenda-list li { display:grid; grid-template-columns:44px 1fr; column-gap:18px; padding:19px 0; border-top:1px solid var(--line); }
+    .agenda-number { font-size:25px; line-height:1.4; font-weight:700; color:var(--accent); }
+    .agenda-list h3 { font-size:24px; line-height:1.4; margin-bottom:6px; }
+    .agenda-list p { font-size:20px; line-height:1.5; color:var(--muted); }
+.pattern-detail .content{height:auto}.pattern-detail .cols{grid-template-columns:1fr 1fr;gap:30px}.pattern-detail h2{font-size:29px;line-height:1.3;margin-bottom:23px}.pattern-detail h3{font-size:22px;margin-bottom:12px}.pattern-detail p{font-size:19px;line-height:1.5}.pattern-detail p+p{margin-top:12px}.pattern-detail .detail-note{font-size:16px;color:var(--muted);line-height:1.45}.pattern-detail table{font-size:18px;line-height:1.4;margin:12px 0}.pattern-detail th{font-size:16px}.pattern-detail td,.pattern-detail th{padding:9px 7px}.pattern-detail .finding{font-size:20px;line-height:1.5;border-top:1px solid var(--line);padding-top:12px;margin-top:15px}.pattern-detail .foot{font-size:12px;line-height:1.45;bottom:22px}
+.dec-detail .cols{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.dec-detail .cols>div+div{border-left:1px solid var(--line);padding-left:32px}
+.dec-detail .foot{position:absolute;bottom:30px;left:60px;right:60px;border-top:1px solid var(--line);padding-top:10px;font-size:14px;line-height:1.5;color:var(--muted);word-break:keep-all}
+.dec-detail .foot a{color:inherit}
+
+.dec-detail .cols{align-items:start;grid-template-columns:.93fr 1.07fr} .dec-detail:has(.plot + table) .plot{height:175px}.dec-detail .cols>div{min-width:0}
+.dec-detail .plot{display:block;width:100%;height:245px;object-fit:contain}
+.dec-detail table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.dec-detail th,.dec-detail td{text-align:right;border-bottom:1px solid var(--line)}
+.dec-detail thead th{background:#edf0f3}.dec-detail th:first-child{text-align:left}.dec-detail tbody th{font-weight:500}
+.dec-detail .foot a,.dec-result .metric-note a{color:inherit}
+.dec-result .scope{max-width:1120px;line-height:1.5}
+.dec-result .result-reading{font-size:21px;line-height:1.5;margin-top:22px}
+.dec-result table td{white-space:normal}.dec-result table th,.dec-result table td{padding-block:9px}
+.dec-result .metric-note{max-width:1120px;line-height:1.45}
+.dec-photos .benchmark-lead{font-size:20px;margin-bottom:16px}
+.dec-photos .edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 15px}
+.dec-photos figure{text-align:center}.dec-photos img{height:151px;display:block;margin:auto}
+.dec-photos figcaption{font-size:16px;line-height:1.3;margin-top:3px}
+.dec-photos .edit-reading{font-size:19px;margin-top:13px;line-height:1.45}.dec-photos .metric-note{font-size:14px;color:var(--muted);margin-top:12px}
+
+    .dec-result .takeaway-tabs {display:flex;gap:22px;align-items:center;height:28px;margin:0 0 2px;position:relative;z-index:12;}
+    .dec-result .takeaway-tabs button {font-size:15px;color:#000;font-weight:700;border:0;border-radius:0;background:transparent;padding:2px 0;border-bottom:2px solid transparent;}
+    .dec-result .takeaway-tabs button[aria-pressed="true"] {color:#000;border-bottom-color:#1365ba;font-weight:700;}
+    .dec-result .takeaway-overlay {position:absolute;inset:0;z-index:10;background:rgba(70,78,86,.24);border-radius:22px;}
+    .dec-result .takeaway-overlay[hidden] {display:none;}
+    .dec-result .takeaway-highlight {position:absolute;border:3px solid #1673cf;border-radius:4px;background:transparent;pointer-events:none;}
+    .dec-result .takeaway-copy {position:absolute;left:70px;right:70px;bottom:16px;background:#e5e8eb;padding:16px 20px 12px;}
+    .dec-result .takeaway-copy h3 {font-size:26px;color:#145b9f;margin:0 0 8px;}
+    .dec-result .takeaway-copy ul {padding-left:25px;margin:0;}
+    .dec-result .takeaway-copy li {font-size:23px;line-height:1.43;margin:5px 0;}
+    .dec-result .takeaway-close {position:absolute;right:24px;top:20px;font-size:16px;padding:4px 10px;}
+    @media print {.dec-result .takeaway-tabs,.dec-result .takeaway-overlay {display:none!important;}}
 </style>
 </head>
 <body>
-<main class="deck">
-<div class="stage">
-<section class="slide title-slide active">
-<div class="title-hero">
-<p class="coverdate">2026-12-02 · 멀티모달 SAE 진행 상황 공유</p>
-<h1>사진과 캡션에서<br>같은 개념을 어떻게 찾을까?</h1>
-<p class="coversub">대칭 회귀가 모으는 이미지 특징과 문맥의 영향</p>
-</div>
-</section>
-<section class="slide">
-<div class="eyebrow">지난 내용 핵심 정리</div>
-<h2>지난 발표에서 남긴 질문</h2>
-<p class="lead">이미지와 텍스트에 SAE를 따로 학습하면 각 모달리티에 4,096개의 축이 생긴다. 우리가 찾고 싶은 것은 두 사전에서 같은 개념을 읽는 방법이다.</p>
-<div class="material">
-<div class="cols">
-<div>
-<div class="item">
-<h3>모달리티 안에서</h3>
-<p>의자가 보이는 사진을 찾으려면 이미지 축 하나면 충분할까? 여러 축의 활성값을 더해야 할까?</p>
-</div>
-</div>
-<div>
-<div class="item">
-<h3>모달리티 사이에서</h3>
-<p>이미지 특징과 텍스트 특징이 같은 쌍에서 자주 켜진다. 두 특징이 같은 대상을 가리키는지 어떻게 확인할까?</p>
-</div>
-</div>
-</div>
-<p class="formula">138번 방법　 <b>이미지 축들의 가중합</b>으로 텍스트 축 하나의 켜짐(활성값 &gt; 0)을 예측한다.<br><span>반대 방향도 학습한다. 두 방향의 원래 축과 예측 점수를 짝지어 8,192개 좌표를 구성한다.</span>
-</p>
-</div>
-<p class="interpret">지난주에는 회귀가 개념 검출과 검색에 유리하다는 결과를 얻었다. 이번에는 그 이유와 한계를 살펴본다.</p>
-<footer><a href="2026-09-30.html#7">9월 30일 연구 질문</a>　·　<a href="2026-11-25.html#19">11월 25일 발표 정리</a>
-</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">지난 내용 핵심 정리</div>
-<h2>개념 검출과 검색에서 138번은 어느 수준이었나?</h2>
-<p class="lead">CC3M 약 291만 사진–캡션 쌍으로 매핑을 학습했다. 개념 주석은 매핑을 학습한 뒤, 어떤 좌표가 개념을 잘 검출하는지 고르고 평가할 때 사용했다.</p>
-<div class="material">
-<table>
-<thead>
-<tr><th>매핑</th><th>출력 좌표 수</th><th>이미지 F1 (%)</th><th>텍스트 F1 (%)</th><th>검색 R@5 (%)</th>
-</tr>
-</thead>
-<tbody>
-<tr><td>Hungarian · 한 축씩 짝짓기</td><td>4,096</td><td>29.86</td><td>46.34</td><td>38.88</td>
-</tr>
-<tr><td>PLS-SVD · 양쪽 축 조합</td><td>256</td><td>14.62</td><td>6.94</td><td>55.20</td>
-</tr>
-<tr><td>CCA · 양쪽 축 조합</td><td>256</td><td>17.56</td><td>7.41</td><td>54.16</td>
-</tr>
-<tr><td><b>138번 · 활성 여부 대칭 회귀</b></td><td>8,192</td><td><b>34.73</b></td><td><b>47.19</b></td><td><b>57.21</b></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p class="interpret">이미지 F1은 Hungarian보다 4.87점 높았다. 출력 수와 좌표를 만드는 방법이 함께 달라서 어느 쪽이 기여했는지 따로 확인했다.</p>
-<footer>F1은 COCO-Stuff 이미지 171개·Visual Genome 텍스트 170개 범주의 매크로 평균. 검색은 COCO·Flickr30K·DOCCI·IIW 양방향 Recall@5의 평균. 모두 높을수록 좋다.</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">오늘 공유할 내용</div>
-<h2>의자 검출기를 예로 들면 세 가지를 물을 수 있다</h2>
-<div class="material">
-<ol class="road">
-<li><b>1</b>
-<div>
-<h3>왜 조합하는가?</h3>
-<p>같은 의자를 놓고, 원래 이미지·텍스트 축 하나와 상대 축을 예측하는 조합을 비교한다.</p>
-</div>
-</li>
-<li><b>2</b>
-<div>
-<h3>어떤 대응에서 배우는가?</h3>
-<p>장면을 맞춘 채 캡션을 바꾸거나, 의자라는 이름이 없는 학습 쌍만 남긴다.</p>
-</div>
-</li>
-<li><b>3</b>
-<div>
-<h3>무엇을 보고 검출하는가?</h3>
-<p>같은 사진에서 의자만 바꾼 경우와 의자는 그대로 두고 주변만 바꾼 경우의 점수를 비교한다.</p>
-</div>
-</li>
-</ol>
-</div>
-<p class="interpret">세 질문을 차례로 보면 검출 성능이 오른 이유와, 높아진 점수를 어디까지 개념의 증거로 읽을 수 있는지가 구분된다.</p>
-</section>
-<section class="slide">
-<div class="eyebrow">1부 · 어떤 축을 함께 읽을까?</div>
-<h2>회귀에서 이미지 축 하나만 남기면 이득이 사라진다</h2>
-<p class="lead">세언님 분해 실험. 이미지 → 텍스트 회귀를 학습한 뒤 계수가 큰 이미지 축부터 남기고, 같은 평가기로 이미지 F1을 다시 쟀다.</p>
-<div class="material">
-<div class="cols">
-<div>
-<div class="item">
-<h3>관련 있는 축 몇 개가 기여하나?</h3>
-<p>연속 활성값 회귀에서 상위 축 하나의 F1은 <b>29.29</b>로 Hungarian <b>29.87</b>보다 낮았다. 계수는 유지하고 축을 무작위로 고른 경우도 Hungarian보다 낮았다.</p>
-</div>
-<div class="stats">
-<div><strong>71%</strong><span>상위 8개 축으로 회복한 이득</span>
-</div>
-<div><strong>84%</strong><span>상위 32개 축으로 회복한 이득</span>
-</div>
-</div>
-</div>
-<div>
-<div class="item">
-<h3>가중치는 얼마나 정교해야 하나?</h3>
-<p>이미지–텍스트 상관에 비례해 가중치를 주면 <b>33.70</b>, 이미지 축 사이의 상관까지 보정한 연속값 회귀는 <b>33.87</b>이었다.</p>
-</div>
-<div class="item">
-<h3>예측 목표에 따라 달라졌다</h3>
-<p>텍스트 축의 <b>켜짐 여부</b>를 예측할 때는 이미지 축 사이의 상관 보정을 빼면 F1이 <b>1.65점</b> 낮아졌다.</p>
-</div>
-</div>
-</div>
-</div>
-<p class="interpret">여러 관련 이미지 축을 모으는 효과가 컸다. 축끼리 겹치는 신호를 보정하는 효과는 예측 목표에 따라 달랐다.</p>
-<footer>김세언, 12월 1일 분석 · 71%와 84%의 분모는 모든 축을 쓴 연속값 회귀와 Hungarian의 이미지 F1 차이(4.00점).</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">1부 · 어떤 축을 함께 읽을까?</div>
-<h2>같은 개념이어도 이미지와 텍스트에서 결과가 갈린다</h2>
-<p class="lead">COCO와 VG에 이름이 같은 개념 중 평가 표본이 충분한 44개를 골랐다. 이번에는 양쪽 모두 같은 COCO 사진과 캡션을 사용했다.</p>
-<div class="material">
-<img class="plot" alt="단일 축에서 조합으로 바꾸면 이미지 F1은 49.64에서 53.98, 명시적 언급 F1은 85.05에서 75.38로 변한다." src="assets/2026-12-02/same.png">
-</div>
-<p class="interpret">이미지는 조합이 평균 4.34점 높았다. 캡션에 이름이 쓰였는지를 읽을 때는 원래 텍스트 축 하나가 평균 9.67점 높았다.</p>
-<footer>의자 이미지 F1은 26.50 → 43.34, 개 이미지는 78.40 → 78.18. 개념별 이득은 다르다. 주석은 판독 축과 임계값 선택에 사용. <a href="#17">정답까지 맞춘 대조 ↗</a>
-</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">1부 · 어떤 축을 함께 읽을까?</div>
-<h2>텍스트 축을 고정하면 CCA의 이미지 F1도 회복될까?</h2>
-<p class="lead">원래 CCA는 이미지·텍스트 양쪽 가중합을 함께 찾는다. 변형 CCA는 텍스트 SAE 축을 하나씩 고정하고 그 축과 가장 잘 대응하는 이미지 방향을 구했다.</p>
-<div class="material">
-<table>
+  <main class="deck">
+    <div class="stage">
+      <section class="slide title-slide active" id="s1" aria-label="2026-12-02 진행 상황 공유">
+        <div class="title-hero">
+          <h1>2026-12-02<br>진행 상황 공유</h1>
+        </div>
+      </section>
+<section class="slide agenda-slide" id="agenda"><h2>오늘 공유하고 논의할 내용</h2><p class="agenda-lead"><strong>활성값 회귀가 이미지 개념 예측 F1을 높인 이유</strong>를 분석했습니다.<br>축의 조합, 학습 쌍의 대응, 검출에 쓰이는 시각적 단서를 차례로 살펴봅니다.</p><ol class="agenda-list"><li><span class="agenda-number" aria-hidden="true">01</span><div><h3>지난 발표의 핵심 내용</h3><p>모달리티 내·간 대응의 평가 기준과 138번 대칭 회귀 결과를 다시 봅니다.</p></div></li><li><span class="agenda-number" aria-hidden="true">02</span><div><h3>실험 1. 이미지 특징을 조합하는 이유</h3><p>한 개념을 이미지와 텍스트에서 각각 읽고, 어떤 축을 조합할 때 이득이 생기는지 확인합니다.</p></div></li><li><span class="agenda-number" aria-hidden="true">03</span><div><h3>실험 2. 사진–캡션 대응에서 얻는 학습 신호</h3><p>장면만 맞춘 다른 캡션으로 바꾸거나 대상 이름을 언급하지 않은 학습 쌍만 남깁니다.</p></div></li><li><span class="agenda-number" aria-hidden="true">04</span><div><h3>실험 3. 저언급 개념의 시각적 단서</h3><p>사진에서 대상과 주변을 따로 바꾸고, 개념 점수가 어느 쪽에 더 크게 반응하는지 비교합니다.</p></div></li></ol></section>
+<section class="slide research-slide" id="s2" aria-label="연구 목표">
+        <p class="eyebrow">연구 목표</p>
+        <h2>SAE를 통해 멀티모달 임베딩의 표현을 이해하고 해석하기</h2>
+        <ul class="research-lead" style="padding-left:1.3em">
+          <li>SAE는 임베딩을 여러 특징의 활성값으로 표현</li>
+          <li>이 활성값으로 멀티모달 임베딩을 해석하려면, 다음 두 관계를 정확히 이해해야 함</li>
+        </ul>
+        <div class="research-block">
+          <h3>각 모달리티의 SAE latent의 활성값과 개념의 관계</h3>
+          <p><strong>모달리티 내의 대응:</strong> 각 모달리티에서 <strong>어떤 활성값 (집합)이 어떤 개념을 나타내는지</strong> 찾고, 그 집합이 해당 개념을 다른 개념과 정확히 구별하는지 확인</p>
+        </div>
+        <div class="research-block">
+          <h3>모달리티 간의 개념 및 SAE latent 활성값의 대응</h3>
+          <p><strong>모달리티 간의 대응:</strong> 한 모달리티에서 찾은 개념 집합과 <strong>같은 의미를 나타내는 다른 모달리티의 집합</strong>을 대응시켜, 두 모달리티가 같은 개념을 어떻게 표현하는지 이해</p>
+        </div>
+      </section>
+<section class="slide research-questions" id="s4">
+<p class="eyebrow">RESEARCH QUESTIONS</p><h2>이번 연구의 연구 질문</h2>
+<div class="content">
+<div class="rq-item"><h3>RQ1. coactivation correlation의 한계와 개선</h3><p>활성값의 상관관계(coactivation correlation)가 실제 의미 대응을 정확히 반영하지 못하는 경우는 언제이며, 이를 어떻게 개선할 수 있을까?</p></div>
+<div class="rq-item"><h3>RQ2. 일대일 대응의 한계와 대안</h3><p>같은 개념을 나타내는 이미지·텍스트 특징의 관계를 1 대 1로 표현하기 어려운 경우<sup>*</sup>는 언제이며, 이를 어떤 대응 방식으로 해결할 수 있을까?</p><p class="rq-footnote">* 한 개념이 여러 특징에 나뉘거나(feature splitting), 여러 개념이 한 특징을 공유하는(feature merging) 경우</p></div>
+</div><aside class="speaker-notes"><p>RQ1은 coactivation correlation이 의미 대응을 잘못 나타내는 조건과 점수의 개선 방법을 검토한다. RQ2는 같은 개념을 나타내는 모달리티별 특징의 관계를 일대일로 표현하기 어려운 조건과 대안적 대응 방식을 검토한다. 별표는 검토할 경우의 예시이며 해결 여부를 단정하지 않는다.</p></aside></section>
+<section class="slide result-slide reg-slide"><p class="eyebrow">지난 발표 · 방법론</p><h2>138번 · 활성화 여부 예측 (대칭)</h2><p>한 이미지·캡션 쌍에서 관측한 SAE 활성값 벡터를 <span data-tex="z_x,z_y"></span>, 특징별로 표준화한 열벡터를 <span data-tex="x,y"></span>로 정의. 이미지의 예측 대상 <span data-tex="t_x"></span>도 동일한 방식으로 정의.</p><div class="reg-grid ev"><div><h3>129번의 목표 · 활성값 크기</h3><p>각 텍스트 특징의 활성값에서 해당 특징의 학습 표본 평균을 뺀 값을 예측.</p><div class="reg-eq" data-tex="t_y=z_y-\mathbb E[z_y]"></div></div><div><h3>138번의 목표 · 활성화 여부</h3><p>활성값이 양수이면 1, 그 외에는 0으로 정의한 지시변수에서 해당 특징의 학습 표본 활성화 비율을 뺌.</p><div class="reg-eq" data-tex="h_y=\mathbf1[z_y&gt;0],\quad t_y=h_y-\mathbb E[h_y]"></div></div></div><h3>모달리티를 바꿔 역방향 회귀도 독립적으로 학습</h3><div class="reg-eq" data-tex="W_{xy}=(\Sigma_{xx}+\lambda_x I)^{-1}\operatorname{Cov}(x,t_y),\quad W_{yx}=(\Sigma_{yy}+\lambda_y I)^{-1}\operatorname{Cov}(y,t_x)"></div><p>첫 번째 블록에서는 이미지 좌표와 텍스트로 예측한 이미지 좌표를 비교. 두 번째 블록에서는 이미지로 예측한 텍스트 좌표와 텍스트 좌표를 비교.</p><div class="reg-eq" data-tex="A=[S_x\mid W_{xy}],\quad B=[W_{yx}\mid S_y],\quad M=AB^\top=S_xW_{yx}^\top+W_{xy}S_y"></div><p class="reg-note"><span data-tex="(S_m)_{jj}=\operatorname{Cov}(m_j,h_{mj})/\operatorname{Var}(m_j)"></span>　각 대각 원소에는 해당 특징의 표준화된 활성값으로 활성화 여부를 예측하는 단변량 회귀계수를 사용.</p><p class="reg-note">검색에서는 <span data-tex="A^\top x"></span>와 <span data-tex="B^\top y"></span>의 코사인 유사도를 사용.</p><p class="reg-note" style="position:absolute;bottom:20px;left:60px;margin:0">* 표준화한 입력 특징 4,096개의 학습 표본 분산을 평균해 <span data-tex="\lambda">λ</span>로 사용</p></section>
+<section class="slide result-slide" id="weekly-f1"><p class="eyebrow">Main Figure</p><h2>지난 Figure 1: 개념 예측과 검색 성능</h2><div class="results-notes"><p><b>개념 예측 F1</b>　COCO-Stuff 이미지 171개 개념과 Visual Genome 영역 캡션의 물체 170개에서 각각 개념별 F1을 평균한 뒤 두 값의 평균</p><p><b>검색 성능</b>　COCO val2017, Flickr30K, DOCCI, IIW에서 양방향 R@5를 구한 뒤 네 자료에 같은 비중을 두어 평균</p></div><svg viewBox="0 0 1160 460" width="100%" role="img" aria-label="기존 11개 방법과 11월 25일 회귀 네 조건의 F1과 검색 R@5"><path d="M110 52 L110 392" stroke="#d5dce0"/><text x="110" y="414" font-size="15" text-anchor="middle" fill="#253544">10</text><path d="M215 52 L215 392" stroke="#d5dce0"/><text x="215" y="414" font-size="15" text-anchor="middle" fill="#253544">15</text><path d="M320 52 L320 392" stroke="#d5dce0"/><text x="320" y="414" font-size="15" text-anchor="middle" fill="#253544">20</text><path d="M425 52 L425 392" stroke="#d5dce0"/><text x="425" y="414" font-size="15" text-anchor="middle" fill="#253544">25</text><path d="M530 52 L530 392" stroke="#d5dce0"/><text x="530" y="414" font-size="15" text-anchor="middle" fill="#253544">30</text><path d="M635 52 L635 392" stroke="#d5dce0"/><text x="635" y="414" font-size="15" text-anchor="middle" fill="#253544">35</text><path d="M740 52 L740 392" stroke="#d5dce0"/><text x="740" y="414" font-size="15" text-anchor="middle" fill="#253544">40</text><path d="M845 52 L845 392" stroke="#d5dce0"/><text x="845" y="414" font-size="15" text-anchor="middle" fill="#253544">45</text><path d="M68 355 L840 355" stroke="#d5dce0"/><text x="55" y="360" font-size="15" text-anchor="end" fill="#253544">30</text><path d="M68 305 L840 305" stroke="#d5dce0"/><text x="55" y="310" font-size="15" text-anchor="end" fill="#253544">35</text><path d="M68 255 L840 255" stroke="#d5dce0"/><text x="55" y="260" font-size="15" text-anchor="end" fill="#253544">40</text><path d="M68 205 L840 205" stroke="#d5dce0"/><text x="55" y="210" font-size="15" text-anchor="end" fill="#253544">45</text><path d="M68 155 L840 155" stroke="#d5dce0"/><text x="55" y="160" font-size="15" text-anchor="end" fill="#253544">50</text><path d="M68 105 L840 105" stroke="#d5dce0"/><text x="55" y="110" font-size="15" text-anchor="end" fill="#253544">55</text><path d="M68 55 L840 55" stroke="#d5dce0"/><text x="55" y="60" font-size="15" text-anchor="end" fill="#253544">60</text><text x="65" y="28" font-size="18" text-anchor="start" fill="#253544">양방향 평균 R@5 (%)</text><text x="455" y="449" font-size="18" text-anchor="middle" fill="#253544">이미지·텍스트 평균 개념 예측 F1 (%)</text><g opacity=".72" transform="translate(700.1860670930281 266.1834772527385)"><path d="M -6.123724 6.123724
+L 6.123724 6.123724
+L 6.123724 -6.123724
+L -6.123724 -6.123724
+z
+" style="fill: #9bf6ff; stroke: #414b54; stroke-width: 0.85"/></g><text x="686.1860670930281" y="256.1834772527385" font-size="14" text-anchor="end" fill="#253544">헝가리안</text><g opacity=".72" transform="translate(126.37215813966672 102.97958243383704)"><path d="M 0 6.123724
+C 1.624031 6.123724 3.181764 5.47849 4.330127 4.330127
+C 5.47849 3.181764 6.123724 1.624031 6.123724 0
+C 6.123724 -1.624031 5.47849 -3.181764 4.330127 -4.330127
+C 3.181764 -5.47849 1.624031 -6.123724 0 -6.123724
+C -1.624031 -6.123724 -3.181764 -5.47849 -4.330127 -4.330127
+C -5.47849 -3.181764 -6.123724 -1.624031 -6.123724 0
+C -6.123724 1.624031 -5.47849 3.181764 -4.330127 4.330127
+C -3.181764 5.47849 -1.624031 6.123724 0 6.123724
+z
+" style="fill: #ffadad; stroke: #414b54; stroke-width: 0.85"/></g><text x="126.37215813966672" y="89.97958243383704" font-size="14" text-anchor="start" fill="#253544">PLS-SVD</text><g opacity=".72" transform="translate(162.1705529307967 113.4214639801711)"><path d="M 0 6.123724
+C 1.624031 6.123724 3.181764 5.47849 4.330127 4.330127
+C 5.47849 3.181764 6.123724 1.624031 6.123724 0
+C 6.123724 -1.624031 5.47849 -3.181764 4.330127 -4.330127
+C 3.181764 -5.47849 1.624031 -6.123724 0 -6.123724
+C -1.624031 -6.123724 -3.181764 -5.47849 -4.330127 -4.330127
+C -5.47849 -3.181764 -6.123724 -1.624031 -6.123724 0
+C -6.123724 1.624031 -5.47849 3.181764 -4.330127 4.330127
+C -3.181764 5.47849 -1.624031 6.123724 0 6.123724
+z
+" style="fill: #ffd6a5; stroke: #414b54; stroke-width: 0.85"/></g><text x="174.1705529307967" y="131.4214639801711" font-size="14" text-anchor="start" fill="#253544">CCA</text><g opacity=".72" transform="translate(321.36010850485104 256.33420484528665)"><path d="M 0 6.123724
+C 1.624031 6.123724 3.181764 5.47849 4.330127 4.330127
+C 5.47849 3.181764 6.123724 1.624031 6.123724 0
+C 6.123724 -1.624031 5.47849 -3.181764 4.330127 -4.330127
+C 3.181764 -5.47849 1.624031 -6.123724 0 -6.123724
+C -1.624031 -6.123724 -3.181764 -5.47849 -4.330127 -4.330127
+C -5.47849 -3.181764 -6.123724 -1.624031 -6.123724 0
+C -6.123724 1.624031 -5.47849 3.181764 -4.330127 4.330127
+C -3.181764 5.47849 -1.624031 6.123724 0 6.123724
+z
+" style="fill: #ffadad; stroke: #414b54; stroke-width: 0.85"/><g transform="translate(-268.725117 -145.371013)"><path d="M 264.725117 149.371013
+Q 268.725117 145.371013 272.725117 141.371013
+" style="fill: none; stroke: #ffffff; stroke-width: 2.25; stroke-linecap: round"/></g></g><text x="307.36010850485104" y="271.33420484528665" font-size="14" text-anchor="end" fill="#253544">Sparse PLS-SVD</text><g opacity=".72" transform="translate(350.6148402257306 247.6806348444871)"><path d="M 0 6.123724
+C 1.624031 6.123724 3.181764 5.47849 4.330127 4.330127
+C 5.47849 3.181764 6.123724 1.624031 6.123724 0
+C 6.123724 -1.624031 5.47849 -3.181764 4.330127 -4.330127
+C 3.181764 -5.47849 1.624031 -6.123724 0 -6.123724
+C -1.624031 -6.123724 -3.181764 -5.47849 -4.330127 -4.330127
+C -5.47849 -3.181764 -6.123724 -1.624031 -6.123724 0
+C -6.123724 1.624031 -5.47849 3.181764 -4.330127 4.330127
+C -3.181764 5.47849 -1.624031 6.123724 0 6.123724
+z
+" style="fill: #ffd6a5; stroke: #414b54; stroke-width: 0.85"/><g transform="translate(-215.432826 -139.280631)"><path d="M 211.432826 143.280631
+Q 215.432826 139.280631 219.432826 135.280631
+" style="fill: none; stroke: #ffffff; stroke-width: 2.25; stroke-linecap: round"/></g></g><text x="360.6148402257306" y="238.6806348444871" font-size="14" text-anchor="start" fill="#253544">Sparse CCA</text><g opacity=".72" transform="translate(356.4316352524769 113.4214639801711)"><path d="M 0 6.123724
+C 1.624031 6.123724 3.181764 5.47849 4.330127 4.330127
+C 5.47849 3.181764 6.123724 1.624031 6.123724 0
+C 6.123724 -1.624031 5.47849 -3.181764 4.330127 -4.330127
+C 3.181764 -5.47849 1.624031 -6.123724 0 -6.123724
+C -1.624031 -6.123724 -3.181764 -5.47849 -4.330127 -4.330127
+C -5.47849 -3.181764 -6.123724 -1.624031 -6.123724 0
+C -6.123724 1.624031 -5.47849 3.181764 -4.330127 4.330127
+C -3.181764 5.47849 -1.624031 6.123724 0 6.123724
+z
+" style="fill: #ffd6a5; stroke: #414b54; stroke-width: 0.85"/><g transform="translate(-271.721965 -44.789026)"><path d="M 267.721965 40.789026
+Q 271.721965 44.789026 275.721965 48.789026
+" style="fill: none; stroke: #202020; stroke-width: 2.25; stroke-linecap: round"/></g></g><text x="366.4316352524769" y="105.4214639801711" font-size="14" text-anchor="start" fill="#253544">CCA + 회전</text><g opacity=".72" transform="translate(371.3500219333333 173.821017230351)"><path d="M 0 6.123724
+C 1.624031 6.123724 3.181764 5.47849 4.330127 4.330127
+C 5.47849 3.181764 6.123724 1.624031 6.123724 0
+C 6.123724 -1.624031 5.47849 -3.181764 4.330127 -4.330127
+C 3.181764 -5.47849 1.624031 -6.123724 0 -6.123724
+C -1.624031 -6.123724 -3.181764 -5.47849 -4.330127 -4.330127
+C -5.47849 -3.181764 -6.123724 -1.624031 -6.123724 0
+C -6.123724 1.624031 -5.47849 3.181764 -4.330127 4.330127
+C -3.181764 5.47849 -1.624031 6.123724 0 6.123724
+z
+" style="fill: #ffd6a5; stroke: #414b54; stroke-width: 0.85"/><g transform="translate(-315.065123 -87.298232)"><path d="M 311.065123 83.298232
+Q 315.065123 87.298232 319.065123 91.298232
+" style="fill: none; stroke: #202020; stroke-width: 2.25; stroke-linecap: round"/></g><g transform="translate(-315.065123 -87.298232)"><path d="M 311.065123 91.298232
+Q 315.065123 87.298232 319.065123 83.298232
+" style="fill: none; stroke: #ffffff; stroke-width: 2.25; stroke-linecap: round"/></g></g><text x="361.3500219333333" y="164.821017230351" font-size="14" text-anchor="end" fill="#253544">CCA + 회전 + 희소화</text><g opacity=".72" transform="translate(614.693093478073 213.62211161749423)"><path d="M 0 6.123724
+C 1.624031 6.123724 3.181764 5.47849 4.330127 4.330127
+C 5.47849 3.181764 6.123724 1.624031 6.123724 0
+C 6.123724 -1.624031 5.47849 -3.181764 4.330127 -4.330127
+C 3.181764 -5.47849 1.624031 -6.123724 0 -6.123724
+C -1.624031 -6.123724 -3.181764 -5.47849 -4.330127 -4.330127
+C -5.47849 -3.181764 -6.123724 -1.624031 -6.123724 0
+C -6.123724 1.624031 -5.47849 3.181764 -4.330127 4.330127
+C -3.181764 5.47849 -1.624031 6.123724 0 6.123724
+z
+" style="fill: #caffbf; stroke: #414b54; stroke-width: 0.85"/></g><text x="604.693093478073" y="205.62211161749423" font-size="14" text-anchor="end" fill="#253544">Sinkhorn</text><g opacity=".72" transform="translate(612.1110083758092 128.9971645878308)"><path d="M 0 6.123724
+C 1.624031 6.123724 3.181764 5.47849 4.330127 4.330127
+C 5.47849 3.181764 6.123724 1.624031 6.123724 0
+C 6.123724 -1.624031 5.47849 -3.181764 4.330127 -4.330127
+C 3.181764 -5.47849 1.624031 -6.123724 0 -6.123724
+C -1.624031 -6.123724 -3.181764 -5.47849 -4.330127 -4.330127
+C -5.47849 -3.181764 -6.123724 -1.624031 -6.123724 0
+C -6.123724 1.624031 -5.47849 3.181764 -4.330127 4.330127
+C -3.181764 5.47849 -1.624031 6.123724 0 6.123724
+z
+" style="fill: #a0c4ff; stroke: #414b54; stroke-width: 0.85"/></g><text x="600.1110083758092" y="119.99716458783081" font-size="14" text-anchor="end" fill="#253544">Procrustes</text><g opacity=".72" transform="translate(723.0894080475865 322.810019389142)"><path d="M 0 -6.123724
+L -6.123724 6.123724
+L 6.123724 6.123724
+z
+" style="fill: #bdb2ff; stroke: #414b54; stroke-width: 0.85"/></g><text x="711.0894080475865" y="317.810019389142" font-size="14" text-anchor="end" fill="#253544">Group-Sparse</text><g opacity=".72" transform="translate(697.1746900645904 355.04742144399137)"><path d="M 0 -6.123724
+L -6.123724 6.123724
+L 6.123724 6.123724
+z
+" style="fill: #ffc6ff; stroke: #414b54; stroke-width: 0.85"/></g><text x="685.1746900645904" y="369.04742144399137" font-size="14" text-anchor="end" fill="#253544">Iso-Energy</text><text x="865" y="88" font-size="20" text-anchor="start" fill="#253544">금주 방법</text><polygon points="742.31,187.69 744.78,194.29 751.82,194.60 746.31,198.98 748.19,205.78 742.31,201.89 736.43,205.78 738.32,198.98 732.80,194.60 739.84,194.29" stroke="#2564bf" stroke-width="2" fill="white"/><polygon points="877.00,122.00 879.47,128.60 886.51,128.91 880.99,133.30 882.88,140.09 877.00,136.20 871.12,140.09 873.01,133.30 867.49,128.91 874.53,128.60" stroke="#2564bf" stroke-width="2" fill="white"/><text x="897" y="137" font-size="16" text-anchor="start" fill="#253544">활성값 크기 회귀 (이미지 → 텍스트)</text><text x="897" y="157" font-size="14" text-anchor="start" fill="#253544">F1 40.11% · R@5 45.73%</text><polygon points="757.18,145.20 759.65,151.80 766.69,152.11 761.18,156.50 763.06,163.29 757.18,159.40 751.31,163.29 753.19,156.50 747.67,152.11 754.72,151.80" stroke="#2564bf" stroke-width="2" fill="#2564bf"/><polygon points="877.00,183.00 879.47,189.60 886.51,189.91 880.99,194.30 882.88,201.09 877.00,197.20 871.12,201.09 873.01,194.30 867.49,189.91 874.53,189.60" stroke="#2564bf" stroke-width="2" fill="#2564bf"/><text x="897" y="198" font-size="16" text-anchor="start" fill="#253544">활성값 크기 회귀 (대칭)</text><text x="897" y="218" font-size="14" text-anchor="start" fill="#253544">F1 40.82% · R@5 49.98%</text><polygon points="748.21,112.72 750.68,119.32 757.72,119.63 752.21,124.02 754.09,130.81 748.21,126.92 742.33,130.81 744.22,124.02 738.70,119.63 745.74,119.32" stroke="#c83243" stroke-width="2" fill="white"/><polygon points="877.00,244.00 879.47,250.60 886.51,250.91 880.99,255.30 882.88,262.09 877.00,258.20 871.12,262.09 873.01,255.30 867.49,250.91 874.53,250.60" stroke="#c83243" stroke-width="2" fill="white"/><text x="897" y="259" font-size="16" text-anchor="start" fill="#253544">켜짐 예측 회귀 (이미지 → 텍스트)</text><text x="897" y="279" font-size="14" text-anchor="start" fill="#253544">F1 40.39% · R@5 53.23%</text><polygon points="760.24,72.85 762.71,79.46 769.75,79.76 764.24,84.15 766.12,90.94 760.24,87.05 754.36,90.94 756.25,84.15 750.73,79.76 757.77,79.46" stroke="#c83243" stroke-width="2" fill="#c83243"/><polygon points="877.00,305.00 879.47,311.60 886.51,311.91 880.99,316.30 882.88,323.09 877.00,319.20 871.12,323.09 873.01,316.30 867.49,311.91 874.53,311.60" stroke="#c83243" stroke-width="2" fill="#c83243"/><text x="897" y="320" font-size="16" text-anchor="start" fill="#253544">켜짐 예측 회귀 (대칭)</text><text x="897" y="340" font-size="14" text-anchor="start" fill="#253544">F1 40.96% · R@5 57.21%</text></svg></section>
+<section class="slide benchmark-slide benchmark-visual" id="s11">
+        <p class="eyebrow">평가 방식의 정리 · 모달리티 내 개념 대응</p>
+        <h2>Benchmark: 이미지와 텍스트의 개념 대응 평가</h2>
+        <p class="benchmark-lead"><strong>이미지는 COCO·COCO-Stuff의 시각 주석</strong>으로, <strong>텍스트는 Visual Genome의 문장별 개념 주석</strong>으로 평가합니다. <span class="benchmark-prior">(선행연구 <a href="https://arxiv.org/html/2606.24716#S4" target="_blank" rel="noopener">[5]</a> 참고)</span></p>
+        <div class="benchmark-columns">
+          <div>
+            <h3>이미지 · COCO / COCO-Stuff [6]</h3>
+            <p class="benchmark-kind">COCO의 물체 80개 · COCO-Stuff의 물체 80개와 배경·재질 91개</p>
+            <div class="stuff-images">
+              <figure><img class="benchmark-sample" src="assets/2026-11-04/000000000872.jpg" alt="잔디와 나무 앞에서 야구하는 두 사람의 COCO 이미지"><figcaption class="stuff-image-label">원본 이미지</figcaption></figure>
+              <figure><img class="benchmark-sample" src="assets/2026-11-04/000000000872-annotation.png" alt="사람, 잔디, 나무 등을 구분한 COCO-Stuff의 실제 영역 주석"><figcaption class="stuff-image-label">영역별 정답 주석</figcaption></figure>
+            </div>
+            <div class="benchmark-labels"><span><i class="annotation-dot" style="background:#cb5479"></i>사람 <strong>있음 (1)</strong></span><span><i class="annotation-dot" style="background:#779b49"></i>잔디 · <i class="annotation-dot" style="background:#255d50"></i>나무 <strong>있음 (1)</strong></span></div>
+            <p class="benchmark-explain">물체·영역 주석에서 개념의 존재 여부를 구하고, <strong>이미지 조합 점수로 개념 유무를 예측</strong>합니다.</p>
+          </div>
+          <div>
+            <h3>텍스트 · Visual Genome [7]</h3>
+            <p class="benchmark-kind">설명 문장마다 물체·속성·관계를 연결한 기존 주석 사용</p>
+            <blockquote class="vg-example">“a white cat with a tan tail and face markings”</blockquote>
+            <p class="vg-translation">황갈색 꼬리와 얼굴 무늬가 있는 흰 고양이</p>
+            <table class="vg-concept-table">
+              <thead><tr><th>주석 종류</th><th>이 문장에 연결된 주석 예시</th></tr></thead>
+              <tbody>
+                <tr><td>물체·부위</td><td><strong>고양이, 꼬리, 얼굴, 무늬</strong></td></tr>
+                <tr><td>속성</td><td><strong>고양이의 흰색, 꼬리의 황갈색</strong></td></tr>
+                <tr><td>관계</td><td>고양이가 꼬리를 가짐, 얼굴에 무늬가 있음</td></tr>
+              </tbody>
+            </table>
+            <p class="benchmark-explain">입력은 Visual Genome의 설명 문장입니다. <strong>문장에 연결된 개념 주석을 정답</strong>으로 텍스트 조합 점수의 예측 성능을 평가합니다.</p>
+          </div>
+        </div>
+        <p class="benchmark-scope"><strong>공통 이미지는 COCO 이미지 ID로 연결</strong>합니다. 사용할 이미지·개념 목록을 확인한 뒤, 양쪽에서 각각 개념별 예측 손실을 평균합니다.</p>
+        <p class="benchmark-source">[5] <a href="https://arxiv.org/html/2606.24716#S4" target="_blank" rel="noopener">Evaluating the Interpretability of Sparse Autoencoders with Concept Annotations</a>, ECCV 2026. 개념 주석을 활용한 이미지 평가를 참고했습니다.<br>[6] <a href="https://openaccess.thecvf.com/content_cvpr_2018/papers/Caesar_COCO-Stuff_Thing_and_CVPR_2018_paper.pdf" target="_blank" rel="noopener">COCO-Stuff: Thing and Stuff Classes in Context</a>, CVPR 2018. 이미지 예시 000000000872.<br>[7] <a href="https://arxiv.org/html/1602.07332" target="_blank" rel="noopener">Visual Genome: Connecting Language and Vision Using Crowdsourced Dense Image Annotations</a>, IJCV 2017. <a href="https://visualgenome.org/api/v0/api_endpoint_reference" target="_blank" rel="noopener">문장·주석의 공식 예시</a>는 VG 이미지 2407890에 속하며, 왼쪽 이미지와는 별개입니다.</p>
+      </section>
+<section class="slide discussion-slide"><p class="eyebrow">연구 진행 방향</p><h2>지난 논의 내용과 금주 실험</h2><div class="discussion-section"><h3>지난주 결과 · 138번 대칭 회귀에서 이미지 F1과 검색 R@5가 개선됨</h3><ul><li>이미지 F1은 Hungarian <b>29.86%</b>, 138번 대칭 회귀 <b>34.73%</b>였습니다. 138번의 텍스트 F1은 <b>47.19%</b>, 검색 R@5는 <b>57.21%</b>였습니다.</li><li>지난주에 남긴 질문은 <b>어떤 이미지 특징이 함께 쓰일 때 이득이 생기는가</b>였습니다.</li></ul></div><div class="discussion-section"><h3>금주에는 의자 검출을 예로 다음 세 가지를 구분했습니다</h3><ul><li><b>축 조합.</b> 의자가 보이는 사진과 ‘의자’라고 쓴 문장을 각각 어느 축에서 잘 읽을 수 있을까?</li><li><b>학습 쌍.</b> ‘의자’라는 말이 없어도 캡션과 사진이 올바르게 짝지어지면 도움이 될까?</li><li><b>시각적 단서.</b> 의자를 그대로 두고 주변만 바꿔도 이미지의 의자 점수가 달라질까?</li></ul></div></section>
+<section class="slide pattern-detail dec-detail"><p class="eyebrow">실험 1-A · 이미지 특징의 조합</p><h2>회귀 계수가 큰 이미지 특징을 여러 개 사용해야 F1이 높아질까?</h2><div class="content"><div class="cols"><div><h3>실험 설정 · 사용할 이미지 축 수를 변경</h3><p>CC3M에서 <b>텍스트 축 하나의 연속 활성값</b>을 예측하는 회귀를 학습했습니다. 같은 가중치에서 계수가 큰 이미지 축 1개, 8개, 32개를 남겨 이미지 F1을 비교했습니다.</p><p>대조 조건에서는 같은 계수를 무작위 이미지 축에 배정했습니다. 이 경우 F1은 Hungarian보다 낮았습니다.</p><p>여기서 이득은 <b>모든 축을 사용한 회귀와 Hungarian의 F1 차이인 4.00점</b>입니다.</p></div><div><h3>실험 결과 · 축을 추가했을 때 회복되는 이득</h3><table><thead><tr><th>읽는 방법</th><th>이미지 F1 또는 이득 회복률</th></tr></thead><tbody><tr><th>Hungarian · 일대일</th><td>29.87%</td></tr><tr><th>회귀 상위 1개 축</th><td>29.29%</td></tr><tr><th>회귀 상위 8개 / 32개 축</th><td>이득의 71% / 84%</td></tr><tr><th>연속값 회귀 전체</th><td>33.87%</td></tr></tbody></table><p class="finding">연속값은 상관 비례 가중합만 써도 <b>33.70%</b>였습니다. 반면 138번처럼 켜짐을 예측하면 이미지 축 간 상관 보정을 뺐을 때 <b>1.65점</b> 낮아졌습니다.</p></div></div></div><div class="foot">김세언, 12월 1일 회귀 분해 실험. 이미지 → 텍스트 단방향 매핑. 학습에는 개념 주석을 사용하지 않았습니다.</div></section>
+<section class="slide pattern-detail dec-detail"><p class="eyebrow">실험 1-B · 같은 개념에서 이미지와 텍스트 비교</p><h2>같은 COCO 개념도 이미지와 텍스트에서 조합의 효과가 다를까?</h2><div class="content"><div class="cols"><div><h3>실험 설정 · 평가 코퍼스와 범주를 통일</h3><p>COCO와 VG에 이름이 같은 개념 중 평가 표본이 충분한 44개를 골랐다. 이번에는 양쪽 모두 같은 COCO 사진과 캡션을 사용했다.</p><p>이미지 정답은 <b>사진 속 물체·영역의 존재</b>, 텍스트 정답은 <b>해당 캡션의 명시적 언급</b>입니다. 각 계열에서 검증 F1이 높은 좌표 하나를 고르고 테스트에 적용했습니다.</p></div><div><h3>실험 결과 · 원래 축과 회귀 조합의 F1</h3><img class="plot" alt="단일 축에서 조합으로 바꾸면 이미지 F1은 49.64에서 53.98, 명시적 언급 F1은 85.05에서 75.38로 변한다." src="assets/2026-12-02/same.png"><table><thead><tr><th>평가 대상</th><th>원래 축 F1</th><th>조합 F1</th></tr></thead><tbody><tr><th>사진 속 개념 존재</th><td>49.64%</td><td>53.98%</td></tr><tr><th>캡션의 명시적 언급</th><td>85.05%</td><td>75.38%</td></tr></tbody></table><p class="finding">이미지에서는 조합이 <b>+4.34점</b>, 텍스트에서는 원래 축이 <b>+9.67점</b> 높았습니다.</p></div></div></div><div class="foot">의자 이미지 F1은 26.50 → 43.34, 개 이미지는 78.40 → 78.18. 개념별 이득은 다르다. 주석은 판독 축과 임계값 선택에 사용. <a href="#22">정답까지 맞춘 대조 ↗</a>
+</div></section>
+<section class="slide concept-results dec-result" id="dec-result-7"><p class="eyebrow">실험 1-C · PLS-SVD와 CCA 비교</p><div class="table-heading"><h2>텍스트 축을 고정하면 CCA의 이미지 개념 예측 성능이 개선될까?</h2><nav class="takeaway-tabs" aria-label="표의 핵심 설명"><button type="button" data-takeaway="0" aria-pressed="false">takeaway #1</button><button type="button" data-takeaway="1" aria-pressed="false">takeaway #2</button></nav></div><p class="scope">원래 CCA는 이미지·텍스트 양쪽 가중합을 함께 찾는다. 변형 CCA는 텍스트 SAE 축을 하나씩 고정하고 그 축과 가장 잘 대응하는 이미지 방향을 구했다.</p><table>
 <thead>
 <tr><th>매핑</th><th>출력 좌표 수</th><th>이미지 F1 (%)</th><th>검색 R@5 (%)</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>일반 CCA (λ=1)</td><td>3,241</td><td>18.88</td><td>50.48</td>
+<tr><th>일반 CCA (λ=1)</th><td>3,241</td><td>18.88</td><td>50.48</td>
 </tr>
-<tr><td>텍스트 단일 축 CCA (λ=1)</td><td>3,241</td><td><b>33.88</b></td><td>51.92</td>
+<tr><th>텍스트 단일 축 CCA (λ=1)</th><td>3,241</td><td><b>33.88</b></td><td>51.92</td>
 </tr>
-<tr><td>같은 출력 수에서의 변화</td><td>—</td><td><b>+15.00점</b></td><td>+1.44점</td>
+<tr><th>같은 출력 수에서의 변화</th><td>—</td><td><b>+15.00점</b></td><td>+1.44점</td>
 </tr>
-<tr><td>138번 대칭 회귀</td><td>8,192</td><td>34.73</td><td>57.21</td>
+<tr><th>138번 대칭 회귀</th><td>8,192</td><td>34.73</td><td>57.21</td>
 </tr>
 </tbody>
-</table>
-</div>
-<p class="interpret">특정 개념을 좌표 하나로 읽는 능력은 크게 회복됐다. 정확한 사진–캡션 쌍을 전체 벡터로 찾는 검색에서는 이득이 작았다.</p>
-<footer>공식 COCO-Stuff 이미지 F1과 4개 데이터셋 검색. 변형에서는 이미지 방향 간 직교 제약도 풀린다. <a href="#18">PLS·CCA 출력 수 및 회전 대조 ↗</a>
-</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">2부 · 사진–캡션 쌍은 무엇을 알려줄까?</div>
-<h2>같은 장면의 다른 캡션도 학습 신호가 될까?</h2>
-<p class="lead">COCO에서 매핑만 다시 학습했다. 면적이 큰 배경 범주를 맞춰 사진끼리 캡션을 교환하고, 새 물체 12개에서 동일한 4축 예산으로 검출 성능을 비교했다.</p>
-<div class="material">
-<img class="plot" alt="실제 쌍은 장면만 맞춘 가짜 쌍을 앞섰다. 물체 존재와 언급까지 보존한 가짜 쌍도 실제 쌍 수준이었다." src="assets/2026-12-02/pairs.png">
-</div>
-<p class="interpret">장면만 맞추면 검출력이 낮아졌다. 사진 속 대상 유무와 캡션 언급 상태까지 보존하면 다른 사진의 캡션으로도 성능이 회복됐다.</p>
-<footer>마지막 조건은 개념별 정답을 쓴 진단. 137개 적격 개념으로 확장해도 실제 쌍이 장면만 맞춘 쌍보다 회귀 mAP가 이미지 +0.107, 텍스트 +0.177 높았다.</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">2부 · 사진–캡션 쌍은 무엇을 알려줄까?</div>
-<h2>이름이 드문 개념은 텍스트에서 어떻게 학습 신호를 얻나?</h2>
-<p class="lead">저언급 97개 범주에서, 목표 텍스트 축이 켜진 CC3M 캡션 중 이름·별칭이 없는 비율은 평균 91.77%였다. 같은 목표 축을 고정한 채 학습에 남기는 양성 이벤트를 바꿨다.</p>
-<div class="material">
-<img class="plot" alt="저언급 진단 이미지 F1. 단일 축 28.73, 전체 이벤트 32.19, 이름 없는 이벤트 31.39, 그 대응을 섞으면 10.87." src="assets/2026-12-02/events.png">
-</div>
-<p class="interpret">이름 없는 이벤트만 남겨도 원래 이미지 축을 앞섰다. 같은 이벤트를 엉뚱한 이미지와 짝지으면 성능이 크게 떨어졌다.</p>
-<footer>저언급은 대상이 있는 COCO 학습 사진에서 캡션별 이름·별칭 언급률이 20% 미만인 범주. 별도 임계값 진단이므로 공식 F1과 절대값을 직접 비교하지 않는다.</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">2부 · 사진–캡션 쌍은 무엇을 알려줄까?</div>
-<h2>캡션이 생략한 대상도 사진에서 더 잘 찾을까?</h2>
-<p class="lead">COCO–VG 교집합 45개 범주를 사진 주석과 캡션 언급 여부로 나눴다. 각 칸은 이미지 검출기가 양성이라고 답한 비율이다.</p>
-<div class="material">
-<table>
+</table><p class="result-reading">특정 개념을 좌표 하나로 읽는 능력은 크게 회복됐다. 정확한 사진–캡션 쌍을 전체 벡터로 찾는 검색에서는 이득이 작았다.</p><p class="metric-note">공식 COCO-Stuff 이미지 F1과 4개 데이터셋 검색. 변형에서는 이미지 방향 간 직교 제약도 풀린다. <a href="#23">PLS·CCA 출력 수 및 회전 대조 ↗</a>
+</p><div class="takeaway-overlay" hidden aria-label="그림의 핵심 설명">
+          <button type="button" class="takeaway-close" aria-label="핵심 설명 닫기">닫기 ×</button>
+          <div class="takeaway-highlight"></div>
+          <div class="takeaway-copy" role="status" aria-live="polite"><h3></h3><ul></ul></div>
+        </div>
+      </section>
+<section class="slide pattern-detail dec-detail"><p class="eyebrow">실험 2-A · 실제 쌍과 장면을 맞춘 쌍</p><h2>같은 장면의 다른 캡션으로 학습해도 개념을 잘 검출할까?</h2><div class="content"><div class="cols"><div><h3>실험 설정 · 캡션의 출처를 바꿔 매핑을 다시 학습</h3><p>CC3M에서 학습한 SAE를 고정하고 이번 대조에서는 <b>COCO train의 사진과 캡션으로 매핑을 다시 학습</b>했습니다. 세 조건의 사진·캡션 모음과 4축 예산은 같습니다.</p><p>① 넓은 배경 범주가 같은 다른 사진의 캡션<br>② 원래 사진에 붙은 캡션<br>③ 장면과 대상 존재·언급 상태까지 맞춘 다른 캡션</p><p>③은 범주 주석을 써서 무엇을 보존해야 하는지 확인한 진단입니다.</p></div><div><h3>실험 결과 · 새 물체 12개의 평균 AP</h3><img class="plot" alt="실제 쌍은 장면만 맞춘 가짜 쌍을 앞섰다. 물체 존재와 언급까지 보존한 가짜 쌍도 실제 쌍 수준이었다." src="assets/2026-12-02/pairs.png"><p class="finding">장면만 맞추면 이미지 mAP가 <b>0.469</b>였고 실제 쌍은 <b>0.762</b>였습니다. 대상 상태까지 보존한 다른 쌍에서도 성능이 회복됐습니다.</p></div></div></div><div class="foot">마지막 조건은 개념별 정답을 쓴 진단. 137개 적격 개념으로 확장해도 실제 쌍이 장면만 맞춘 쌍보다 회귀 mAP가 이미지 +0.107, 텍스트 +0.177 높았다.</div></section>
+<section class="slide pattern-detail dec-detail"><p class="eyebrow">실험 2-B · 저언급 개념의 학습 신호</p><h2>범주 이름이 없는 캡션에서도 이미지 축의 조합을 학습할 수 있을까?</h2><div class="content"><div class="cols"><div><h3>실험 설정 · 목표 축을 고정하고 양성 이벤트를 변경</h3><p>저언급은 대상이 있는 COCO 학습 사진에서 <b>캡션별 이름·별칭 언급률이 20% 미만</b>인 97개 범주입니다.</p><p>CC3M에서 목표 텍스트 축이 켜진 이벤트 중 이름·별칭이 없는 비율은 평균 <b>91.77%</b>였습니다. 이 이벤트만 남기거나 같은 이벤트와 이미지의 대응을 섞어 회귀를 다시 적합했습니다.</p></div><div><h3>실험 결과 · 저언급 범주의 이미지 F1</h3><img class="plot" alt="저언급 진단 이미지 F1. 단일 축 28.73, 전체 이벤트 32.19, 이름 없는 이벤트 31.39, 그 대응을 섞으면 10.87." src="assets/2026-12-02/events.png"><p class="finding">이름 없는 이벤트로 학습해도 단일 축보다 <b>2.66점</b> 높았습니다. 같은 이벤트의 이미지 대응을 섞으면 <b>10.87%</b>까지 떨어졌습니다.</p></div></div></div><div class="foot">저언급은 대상이 있는 COCO 학습 사진에서 캡션별 이름·별칭 언급률이 20% 미만인 범주. 별도 임계값 진단이므로 공식 F1과 절대값을 직접 비교하지 않는다.</div></section>
+<section class="slide concept-results dec-result" id="dec-result-10"><p class="eyebrow">실험 2-C · 사진의 개념 존재와 캡션의 언급</p><div class="table-heading"><h2>사진에는 있고 캡션에서 생략한 대상도 더 잘 검출할까?</h2><nav class="takeaway-tabs" aria-label="표의 핵심 설명"><button type="button" data-takeaway="0" aria-pressed="false">takeaway #1</button><button type="button" data-takeaway="1" aria-pressed="false">takeaway #2</button></nav></div><p class="scope">COCO–VG 교집합 45개 범주를 사진 주석과 캡션 언급 여부로 나눴다. 각 칸은 이미지 검출기가 양성이라고 답한 비율이다.</p><table>
 <thead>
 <tr><th>사진 주석</th><th>해당 사진의 캡션</th><th>원래 축 (%)</th><th>138번 조합 (%)</th><th>어떻게 읽나?</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>대상 있음</td><td>하나 이상 언급</td><td>61.84</td><td>70.11</td><td>검출률 ↑</td>
+<tr><th>대상 있음</th><td>하나 이상 언급</td><td>61.84</td><td>70.11</td><td>검출률 ↑</td>
 </tr>
-<tr><td><b>대상 있음</b></td><td><b>전부 미언급</b></td><td>25.20</td><td><b>32.13</b></td><td><b>검출률 +6.93%p</b></td>
+<tr><th><b>대상 있음</b></th><td><b>전부 미언급</b></td><td>25.20</td><td><b>32.13</b></td><td><b>검출률 +6.93%p</b></td>
 </tr>
-<tr><td>대상 없음</td><td>하나 이상 언급</td><td>31.47</td><td>36.22</td><td>주석 기준 오탐률 ↑</td>
+<tr><th>대상 없음</th><td>하나 이상 언급</td><td>31.47</td><td>36.22</td><td>주석 기준 오탐률 ↑</td>
 </tr>
-<tr><td><b>대상 없음</b></td><td><b>전부 미언급</b></td><td>4.49</td><td><b>5.32</b></td><td>오탐률 +0.83%p</td>
+<tr><th><b>대상 없음</b></th><td><b>전부 미언급</b></td><td>4.49</td><td><b>5.32</b></td><td>오탐률 +0.83%p</td>
 </tr>
 </tbody>
-</table>
-</div>
-<p class="interpret">미언급 사진에서 검출률과 오탐률이 함께 올랐다. 그 안에서 양성과 음성의 순위를 가르는 AUROC도 0.621 → 0.771로 올랐다.</p>
-<footer>같은 사진의 캡션 중 하나라도 범주를 언급하면 ‘언급’. 5,000장·25,014개 캡션. 주석 누락이 있는 경우 주석 기준 오탐에 실제 대상이 포함될 수 있다.</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">3부 · 검출 점수는 어디에 기대는가?</div>
-<h2>저언급 개념의 시각 신호는 어디에서 흩어질까?</h2>
-<p class="lead">저언급(&lt;20%)과 고언급(≥40%) 범주에서 대상 픽셀을 가렸다. 원본과 편집본의 차이로 어떤 이미지 SAE 축들이 반응했는지 측정했다.</p>
-<div class="material">
-<table>
+</table><p class="result-reading">미언급 사진에서 검출률과 오탐률이 함께 올랐다. 그 안에서 양성과 음성의 순위를 가르는 AUROC도 0.621 → 0.771로 올랐다.</p><p class="metric-note">같은 사진의 캡션 중 하나라도 범주를 언급하면 ‘언급’. 5,000장·25,014개 캡션. 주석 누락이 있는 경우 주석 기준 오탐에 실제 대상이 포함될 수 있다.</p><div class="takeaway-overlay" hidden aria-label="그림의 핵심 설명">
+          <button type="button" class="takeaway-close" aria-label="핵심 설명 닫기">닫기 ×</button>
+          <div class="takeaway-highlight"></div>
+          <div class="takeaway-copy" role="status" aria-live="polite"><h3></h3><ul></ul></div>
+        </div>
+      </section>
+<section class="slide concept-results dec-result" id="dec-result-11"><p class="eyebrow">실험 3-A · 대상 영역을 가렸을 때의 반응</p><div class="table-heading"><h2>저언급 개념에서는 한 사진 안에서 더 많은 이미지 축이 반응할까?</h2></div><p class="scope">저언급(&lt;20%)과 고언급(≥40%) 범주에서 대상 픽셀을 가렸다. 원본과 편집본의 차이로 어떤 이미지 SAE 축들이 반응했는지 측정했다.</p><table>
 <thead>
 <tr><th>같은 범주에 대해 비교한 값</th><th>저언급</th><th>고언급</th><th>읽는 방법</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>CLIP 임베딩 변화량</td><td>0.207</td><td>0.377</td><td>저언급은 CLIP 단계부터 변화가 작음</td>
+<tr><th>CLIP 임베딩 변화량</th><td>0.207</td><td>0.377</td><td>저언급은 CLIP 단계부터 변화가 작음</td>
 </tr>
-<tr><td>사진 한 장의 유효 반응 축 수</td><td>11.6</td><td>13.5</td><td>한 사진 안에서 더 많은 축이 반응하지 않음</td>
+<tr><th>사진 한 장의 유효 반응 축 수</th><td>11.6</td><td>13.5</td><td>한 사진 안에서 더 많은 축이 반응하지 않음</td>
 </tr>
-<tr><td>같은 범주의 사진 20장을 모은 유효 축 수</td><td><b>90.6</b></td><td><b>64.3</b></td><td>여러 사진을 모으면 저언급에서 더 많은 축이 관여</td>
+<tr><th>같은 범주의 사진 20장을 모은 유효 축 수</th><td><b>90.6</b></td><td><b>64.3</b></td><td>여러 사진을 모으면 저언급에서 더 많은 축이 관여</td>
 </tr>
-<tr><td>다른 사진끼리 축 반응 패턴의 코사인</td><td>0.060</td><td>0.188</td><td>저언급에서 사진 간 반응 패턴이 덜 비슷함</td>
+<tr><th>다른 사진끼리 축 반응 패턴의 코사인</th><td>0.060</td><td>0.188</td><td>저언급에서 사진 간 반응 패턴이 덜 비슷함</td>
 </tr>
 </tbody>
-</table>
-</div>
-<p class="interpret">조합이 유용할 수 있는 한 가지 이유는 같은 개념도 사진마다 증거를 주는 축이 달라지기 때문이다. 이 현상이 F1 향상을 일으켰는지는 아직 열려 있다.</p>
-<footer>COCO val 대상 영역 가림 38,883건. 유효 축 수 = 1 / Σpᵢ², pᵢ는 축별 활성 변화 제곱의 비중. 20장 분석은 저언급 91개·고언급 46개.</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">3부 · 검출 점수는 어디에 기대는가?</div>
-<h2>대상과 주변을 따로 바꾸면 어느 쪽에 반응할까?</h2>
-<p class="lead">대상이 주석에 없는 다른 실제 사진 한 장을 선택했다. 같은 공급 사진의 픽셀로 마스크 안쪽만 바꾸거나 바깥쪽만 바꾸고, 나머지 픽셀은 그대로 두었다.</p>
-<div class="material">
-<div class="photos">
-<div>
-</div><b>원본</b><b>대상 마스크</b><b>대상만 교체</b><b>주변만 교체</b>
-<div class="rowhead"><b>의자</b><small>COCO<br>194832</small>
-</div>
-<figure>
-<img class="photograph" alt="의자 original" src="assets/2026-12-02/chair-original.png">
-</figure>
-<figure>
-<img class="photograph" alt="의자 mask" src="assets/2026-12-02/chair-mask.png">
-</figure>
-<figure>
-<img class="photograph" alt="의자 target" src="assets/2026-12-02/chair-target.png"><figcaption>단일 +0.00　<b>조합 -0.25</b></figcaption>
-</figure>
-<figure>
-<img class="photograph" alt="의자 context" src="assets/2026-12-02/chair-context.png"><figcaption>단일 +0.00　<b>조합 -0.90</b></figcaption>
-</figure>
-<div class="rowhead"><b>개</b><small>COCO<br>472375</small>
-</div>
-<figure>
-<img class="photograph" alt="개 original" src="assets/2026-12-02/dog-original.png">
-</figure>
-<figure>
-<img class="photograph" alt="개 mask" src="assets/2026-12-02/dog-mask.png">
-</figure>
-<figure>
-<img class="photograph" alt="개 target" src="assets/2026-12-02/dog-target.png"><figcaption>단일 -5.61　<b>조합 -5.73</b></figcaption>
-</figure>
-<figure>
-<img class="photograph" alt="개 context" src="assets/2026-12-02/dog-context.png"><figcaption>단일 -0.19　<b>조합 -1.39</b></figcaption>
-</figure>
-</div>
-</div>
-<p class="interpret">의자 사진에서는 좌석을 보존하고 주변을 바꿀 때 조합 점수가 더 떨어졌다. 개 사진에서는 개 영역을 바꿀 때 두 점수가 더 떨어졌다.</p>
-<footer>숫자는 편집 후 − 원본 점수(SD). 대상 면적 8~60%인 각 범주 사례 중 네 점수 변화가 중앙값에 가까운 예. 공급 사진 ID는 의자 11511, 개 64495.</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">3부 · 검출 점수는 어디에 기대는가?</div>
-<h2>같은 수의 픽셀을 바꾸자 대상 쪽 변화가 더 컸다</h2>
-<p class="lead">COCO-Stuff 171개 범주 전체, 사진 4,994장·사진–범주 36,390건. 한 개념에서 사진을 평균한 뒤 모든 개념에 같은 가중치를 줬다.</p>
-<div class="material">
-<img class="plot" alt="영역 전체 교체와 동일 면적 교체의 대상·주변 절대 변화. 단일 축은 각각 1.52·2.36과 1.41·0.67, 138번은 1.56·2.58과 1.44·0.76 SD." src="assets/2026-12-02/area.png">
-</div>
-<p class="interpret">138번 조합은 주변 전체를 바꿀 때 크게 움직였다. 면적을 맞추면 같은 크기의 대상 편집이 주변 편집보다 약 1.9배 크게 작용했다.</p>
-<footer>점수 변화는 범주별 학습 점수 표준편차(SD) 단위. 작은 영역을 전부 교체하고 큰 영역에서는 같은 수의 인접 픽셀을 교체. 오차 막대는 범주 재표집 95% 구간.</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">3부 · 검출 점수는 어디에 기대는가?</div>
-<h2>저언급 개념은 대상 자체를 바꿔도 점수 변화가 작다</h2>
-<p class="lead">같은 픽셀 수를 바꾼 138번 결과를 언급률로 나눴다. 주변 비중은 개념별로 주변 절대 변화 / (대상 절대 변화 + 주변 절대 변화)를 구해 평균했다.</p>
-<div class="material">
-<img class="plot" alt="같은 픽셀 수에서 저언급은 대상 0.63·주변 0.55 SD, 고언급은 대상 3.06·주변 1.06 SD." src="assets/2026-12-02/magnitude.png">
-</div>
-<p class="interpret">주변 비중은 저언급 49.3%, 고언급 29.6%였다. 저언급은 주변의 절대 반응도 작지만 대상의 반응이 더 크게 줄어, 두 영향이 비슷해졌다.</p>
-<footer>단일 축에서도 47.2% 대 27.3%. 저−고 격차가 조합에서 추가로 변한 양은 −0.2%p [95% −2.3, +2.1]. <a href="#20">범주 유형·면적·공급 사진 통제 ↗</a>
-</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">3부 · 검출 점수는 어디에 기대는가?</div>
-<h2>함께 자주 나오는 두 개념은 얼마나 구별할 수 있을까?</h2>
-<p class="lead">9월의 질문으로 돌아가, COCO 학습 사진에서 동시 출현율의 상관(φ)이 높은 범주 쌍을 찾았다. 테스트에서 A만 있는 사진과 B만 있는 사진을 A 점수로 구별했다.</p>
-<div class="material">
-<table>
+</table><p class="result-reading">조합이 유용할 수 있는 한 가지 이유는 같은 개념도 사진마다 증거를 주는 축이 달라지기 때문이다. 이 현상이 F1 향상을 일으켰는지는 아직 열려 있다.</p><p class="metric-note">COCO val 대상 영역 가림 38,883건. 유효 축 수 = 1 / Σpᵢ², pᵢ는 축별 활성 변화 제곱의 비중. 20장 분석은 저언급 91개·고언급 46개.</p></section>
+<section class="slide benchmark-slide dec-photos"><p class="eyebrow">실험 3-B · 실제 이미지 편집</p><h2>같은 사진에서 대상과 주변을 따로 바꾸면 어느 쪽에 반응할까?</h2><p class="benchmark-lead">대상이 주석에 없는 다른 실제 사진 한 장을 선택했다. 같은 공급 사진의 픽셀로 마스크 안쪽만 바꾸거나 바깥쪽만 바꾸고, 나머지 픽셀은 그대로 두었다.</p><div class="benchmark-columns"><div><h3>의자 · COCO 194832</h3><div class="edit-grid"><figure><img src="assets/2026-12-02/chair-original.png" alt="의자 · 원본"><figcaption>원본</figcaption></figure><figure><img src="assets/2026-12-02/chair-mask.png" alt="의자 · 대상 영역 주석"><figcaption>대상 영역 주석</figcaption></figure><figure><img src="assets/2026-12-02/chair-target.png" alt="의자 · 대상만 교체"><figcaption>대상만 교체<br>단일 +0.00 · 조합 -0.25 SD</figcaption></figure><figure><img src="assets/2026-12-02/chair-context.png" alt="의자 · 주변만 교체"><figcaption>주변만 교체<br>단일 +0.00 · 조합 -0.90 SD</figcaption></figure></div></div><div><h3>개 · COCO 472375</h3><div class="edit-grid"><figure><img src="assets/2026-12-02/dog-original.png" alt="개 · 원본"><figcaption>원본</figcaption></figure><figure><img src="assets/2026-12-02/dog-mask.png" alt="개 · 대상 영역 주석"><figcaption>대상 영역 주석</figcaption></figure><figure><img src="assets/2026-12-02/dog-target.png" alt="개 · 대상만 교체"><figcaption>대상만 교체<br>단일 -5.61 · 조합 -5.73 SD</figcaption></figure><figure><img src="assets/2026-12-02/dog-context.png" alt="개 · 주변만 교체"><figcaption>주변만 교체<br>단일 -0.19 · 조합 -1.39 SD</figcaption></figure></div></div></div><p class="edit-reading">의자 사진은 <b>주변 교체</b>에서 조합 점수가 더 떨어졌고, 개 사진은 <b>대상 교체</b>에서 두 검출기의 점수가 더 떨어졌습니다.</p><p class="metric-note">숫자는 편집 후 − 원본 점수(SD). 대상 면적 8~60%인 각 범주 사례 중 네 점수 변화가 중앙값에 가까운 예. 공급 사진 ID는 의자 11511, 개 64495.</p></section>
+<section class="slide pattern-detail dec-detail"><p class="eyebrow">실험 3-B · 대상과 주변을 바꾼 결과</p><h2>교체한 픽셀 수를 맞춰도 주변에서 점수 변화가 더 클까?</h2><div class="content"><div class="cols"><div><h3>실험 설정 · 같은 사진에서 영역 전체와 동일 면적 비교</h3><p>COCO-Stuff 171개 범주에서 대상과 주변이 각각 64픽셀 이상 남은 <b>4,994장·36,390개 사진–범주 조합</b>을 평가했습니다.</p><p>① <b>영역 전체</b>를 각각 교체합니다.<br>② <b>동일 면적</b> 대조에서는 작은 쪽을 전부 교체하고, 큰 쪽에서는 같은 수의 픽셀을 한 위치 주변에서 교체합니다.</p><p>각 검출기의 점수를 학습 사진의 표준편차(SD)로 나누고, 편집 전후 차이의 절댓값을 범주별로 평균했습니다.</p></div><div><h3>실험 결과 · 원래 축과 138번의 평균 절대 변화</h3><img class="plot" alt="영역 전체 교체와 동일 면적 교체의 대상·주변 절대 변화. 단일 축은 각각 1.52·2.36과 1.41·0.67, 138번은 1.56·2.58과 1.44·0.76 SD." src="assets/2026-12-02/area.png"><table><thead><tr><th>같은 면적을 교체</th><th>대상 변화</th><th>주변 변화</th></tr></thead><tbody><tr><th>원래 단일 축</th><td>1.41 SD</td><td>0.67 SD</td></tr><tr><th>138번 조합</th><td>1.44 SD</td><td>0.76 SD</td></tr></tbody></table><p class="finding">138번에서 주변 전체 교체는 <b>2.58 SD</b>였습니다. 면적을 맞추면 대상 교체가 <b>1.44 SD</b>, 주변 교체가 <b>0.76 SD</b>였습니다.</p></div></div></div><div class="foot">대상은 같은 범주의 모든 영역. 주변은 대상 바깥의 다른 물체와 배경을 포함합니다. 오차 막대는 범주 재표집 95% 구간입니다.</div></section>
+<section class="slide pattern-detail dec-detail"><p class="eyebrow">실험 3-C · 언급 빈도에 따른 차이</p><h2>저언급 개념에서 검출 점수는 주변에 더 민감할까?</h2><div class="content"><div class="cols"><div><h3>실험 설정 · 동일 면적에서 대상과 주변의 상대적 영향 비교</h3><p>저언급 97개와 고언급 46개(언급률 ≥40%)를 비교했습니다. 각 개념에서 두 편집의 평균 절대 변화를 먼저 구했습니다.</p><p><b>주변 비중 = 주변 변화 / (대상 변화 + 주변 변화)</b><br>50%이면 같은 수의 픽셀을 바꿀 때 대상과 주변에 비슷하게 반응한다는 뜻입니다.</p><table><thead><tr><th>검출기</th><th>저언급</th><th>고언급</th></tr></thead><tbody><tr><th>원래 이미지 축</th><td>47.2%</td><td>27.3%</td></tr><tr><th>138번 조합</th><td>49.3%</td><td>29.6%</td></tr></tbody></table></div><div><h3>실험 결과 · 138번 조합의 절대 변화</h3><img class="plot" alt="같은 픽셀 수에서 저언급은 대상 0.63·주변 0.55 SD, 고언급은 대상 3.06·주변 1.06 SD." src="assets/2026-12-02/magnitude.png"><p class="finding">저언급은 주변 변화도 작지만 <b>대상 변화가 0.63 SD</b>로 더 크게 줄었습니다. 저언급에서 주변 비중이 높은 패턴은 두 검출기에서 공통입니다.</p></div></div></div><div class="foot">단일 축에서도 47.2% 대 27.3%. 저−고 격차가 조합에서 추가로 변한 양은 −0.2%p [95% −2.3, +2.1]. <a href="#25">범주 유형·면적·공급 사진 통제 ↗</a>
+</div></section>
+<section class="slide concept-results dec-result" id="dec-result-15"><p class="eyebrow">실험 3-D · 함께 등장하는 다른 개념의 구별</p><div class="table-heading"><h2>자주 함께 등장하는 두 개념의 단독 사례를 구별할 수 있을까?</h2></div><p class="scope">9월의 질문으로 돌아가, COCO 학습 사진에서 동시 출현율의 상관(φ)이 높은 범주 쌍을 찾았다. 테스트에서 A만 있는 사진과 B만 있는 사진을 A 점수로 구별했다.</p><table>
 <thead>
 <tr><th>학습 사진의 동시 출현 기준</th><th>이미지 방향성 쌍</th><th>공분산 AUC</th><th>Pearson AUC</th><th>회귀 AUC</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>φ ≥ 0.10</td><td>1,320</td><td>0.670</td><td>0.690</td><td>0.695</td>
+<tr><th>φ ≥ 0.10</th><td>1,320</td><td>0.670</td><td>0.690</td><td>0.695</td>
 </tr>
-<tr><td>φ ≥ 0.20</td><td>384</td><td>0.620</td><td>0.641</td><td>0.651</td>
+<tr><th>φ ≥ 0.20</th><td>384</td><td>0.620</td><td>0.641</td><td>0.651</td>
 </tr>
-<tr><td>φ ≥ 0.30</td><td>142</td><td>0.579</td><td>0.595</td><td>0.613</td>
+<tr><th>φ ≥ 0.30</th><td>142</td><td>0.579</td><td>0.595</td><td>0.613</td>
 </tr>
-<tr><td>φ ≥ 0.40</td><td>58</td><td>0.595</td><td>0.600</td><td><b>0.626</b></td>
+<tr><th>φ ≥ 0.40</th><td>58</td><td>0.595</td><td>0.600</td><td><b>0.626</b></td>
 </tr>
 </tbody>
-</table>
-</div>
-<p class="interpret">강한 동반 출현 조건에서 이미지 회귀는 Pearson보다 AUC가 0.026 높았다. 같은 기준의 텍스트는 Pearson 0.628, 회귀 0.614로 순서가 바뀌었다.</p>
-<footer>COCO에서 매핑을 다시 학습한 4축 대조. 같은 앵커·축 예산, 137개 적격 개념. φ 기준마다 남는 쌍이 다르다. φ ≥ 0.40에서 중복 방향을 합치면 이미지 29쌍.</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">이번 실험의 Takeaway</div>
-<h2>사진–캡션 쌍으로 흩어진 이미지 증거를 모을 수 있다</h2>
-<div class="material">
-<ol class="road">
-<li><b>1</b>
-<div>
-<h3>어떤 축을 모으느냐가 중요하다</h3>
-<p>텍스트 단일 축은 캡션의 명시적 언급을 잘 읽었다. 그 축을 예측하도록 이미지 축을 묶으면 같은 개념의 시각적 존재를 더 잘 읽는 경우가 많았다.</p>
-</div>
-</li>
-<li><b>2</b>
-<div>
-<h3>사진과 캡션의 개념 대응이 학습 신호가 된다</h3>
-<p>대상 이름이 빠진 학습 쌍에서도 이득이 남았다. 장면만 맞추거나 이미지 대응을 섞으면 검출력이 낮아졌다.</p>
-</div>
-</li>
-<li><b>3</b>
-<div>
-<h3>저언급 개념에서는 대상과 주변의 증거가 비슷한 세기로 읽힌다</h3>
-<p>대상을 바꿔도 고언급만큼 점수가 움직이지 않았다. 이 성질은 원래 축과 조합에서 공통으로 나타났다.</p>
-</div>
-</li>
-</ol>
-</div>
-<p class="interpret">남은 질문은 같은 대상을 여러 자연스러운 배경에서 관측해도 이 차이가 유지되는지, 그리고 어떤 축이 새로운 배경에서도 대상의 증거를 보존하는지다.</p>
-<footer>해석의 범위 · 현재 CLIP·SAE와 어휘 기반 언급 판정에 대한 결과. 합성 경계에 대한 반응과 사진의 자연스러운 문맥 효과는 추가로 분리해야 한다.</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">부록 · 개념 존재와 명시적 언급</div>
-<h2>사진과 캡션의 정답까지 일치시키면 어떻게 달라지나?</h2>
-<p class="lead">양쪽 모두 양성이거나 양쪽 모두 음성인 사진–캡션 쌍만 남겼다. 같은 40개 범주, 같은 쌍과 사진별 가중치에서 조합 F1 − 원래 축 F1을 비교했다.</p>
-<div class="material">
-<table>
+</table><p class="result-reading">강한 동반 출현 조건에서 이미지 회귀는 Pearson보다 AUC가 0.026 높았다. 같은 기준의 텍스트는 Pearson 0.628, 회귀 0.614로 순서가 바뀌었다.</p><p class="metric-note">COCO에서 매핑을 다시 학습한 4축 대조. 같은 앵커·축 예산, 137개 적격 개념. φ 기준마다 남는 쌍이 다르다. φ ≥ 0.40에서 중복 방향을 합치면 이미지 29쌍.</p></section>
+<section class="slide discussion-slide" id="s17"><p class="eyebrow">연구 결과와 다음 실험</p><h2>이번 실험의 Takeaway와 차주 계획</h2><div class="discussion-section"><h3>Takeaway</h3><ul><li><b>같은 개념에서도 양쪽 모달리티의 판독 단위가 달랐습니다.</b> 캡션의 명시적 언급은 원래 텍스트 축 하나에서 잘 읽혔고, 사진 속 존재는 상대 축을 예측하는 이미지 조합에서 평균적으로 더 잘 읽혔습니다.</li><li><b>대상 이름이 없는 쌍에도 검출에 쓸 신호가 있었습니다.</b> 사진과 캡션의 대응을 섞으면 이득이 크게 줄었습니다.</li><li><b>저언급 개념은 대상 자체를 바꿔도 약하게 반응했습니다.</b> 같은 면적을 바꾸면 대상과 주변의 영향이 비슷했고, 이 패턴은 단일 축과 조합 모두에서 나타났습니다.</li></ul></div><div class="discussion-section"><h3>차주 계획</h3><ul><li>같은 대상이 다른 자연스러운 배경에 나타나는 사례를 비교해, <b>배경이 달라도 유지되는 증거를 어느 이미지 축이 제공하는지</b> 확인합니다.</li></ul></div></section>
+<section class="slide concept-results dec-result" id="dec-result-3"><p class="eyebrow">부록 · 지난 발표의 수치</p><div class="table-heading"><h2>개념 예측과 검색 성능 · 11월 25일 기준</h2></div><p class="scope">CC3M 약 291만 사진–캡션 쌍으로 매핑을 학습했다. 개념 주석은 매핑을 학습한 뒤, 어떤 좌표가 개념을 잘 검출하는지 고르고 평가할 때 사용했다.</p><table>
+<thead>
+<tr><th>매핑</th><th>출력 좌표 수</th><th>이미지 F1 (%)</th><th>텍스트 F1 (%)</th><th>검색 R@5 (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr><th>Hungarian · 한 축씩 짝짓기</th><td>4,096</td><td>29.86</td><td>46.34</td><td>38.88</td>
+</tr>
+<tr><th>PLS-SVD · 양쪽 축 조합</th><td>256</td><td>14.62</td><td>6.94</td><td>55.20</td>
+</tr>
+<tr><th>CCA · 양쪽 축 조합</th><td>256</td><td>17.56</td><td>7.41</td><td>54.16</td>
+</tr>
+<tr><th><b>138번 · 활성 여부 대칭 회귀</b></th><td>8,192</td><td><b>34.73</b></td><td><b>47.19</b></td><td><b>57.21</b></td>
+</tr>
+</tbody>
+</table><p class="result-reading">이미지 F1은 Hungarian보다 4.87점 높았다. 출력 수와 좌표를 만드는 방법이 함께 달라서 어느 쪽이 기여했는지 따로 확인했다.</p><p class="metric-note">F1은 COCO-Stuff 이미지 171개·Visual Genome 텍스트 170개 범주의 매크로 평균. 검색은 COCO·Flickr30K·DOCCI·IIW 양방향 Recall@5의 평균. 모두 높을수록 좋다.</p></section>
+<section class="slide concept-results dec-result" id="dec-result-17"><p class="eyebrow">부록 · 평가 표본과 판독 조건</p><div class="table-heading"><h2>사진·캡션 쌍의 정답까지 맞춘 개념 예측 성능</h2></div><p class="scope">양쪽 모두 양성이거나 양쪽 모두 음성인 사진–캡션 쌍만 남겼다. 같은 40개 범주, 같은 쌍과 사진별 가중치에서 조합 F1 − 원래 축 F1을 비교했다.</p><table>
 <thead>
 <tr><th>평가 조건</th><th>이미지 F1 차이 [95%]</th><th>텍스트 F1 차이 [95%]</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>같은 40개 범주의 일반 평가</td><td>+4.57 [+3.92, +5.28]</td><td>−8.52 [−9.27, −7.83]</td>
+<tr><th>같은 40개 범주의 일반 평가</th><td>+4.57 [+3.92, +5.28]</td><td>−8.52 [−9.27, −7.83]</td>
 </tr>
-<tr><td>정답 일치 · 기존 판독기 유지</td><td>−0.07 [−0.88, +0.84]</td><td>−5.07 [−6.01, −4.25]</td>
+<tr><th>정답 일치 · 기존 판독기 유지</th><td>−0.07 [−0.88, +0.84]</td><td>−5.07 [−6.01, −4.25]</td>
 </tr>
-<tr><td>정답 일치 · 일치 표본으로 재보정</td><td>+4.16 [+3.01, +5.36]</td><td>−4.62 [−5.46, −3.89]</td>
+<tr><th>정답 일치 · 일치 표본으로 재보정</th><td>+4.16 [+3.01, +5.36]</td><td>−4.62 [−5.46, −3.89]</td>
 </tr>
 </tbody>
-</table>
-</div>
-<p class="interpret">텍스트에서는 세 조건 모두 단일 축이 앞섰다. 이미지 조합의 이득은 평가할 사례에 맞춰 판독 축과 임계값을 고르는지에 따라 달라졌다.</p>
-<footer>재보정은 COCO train에서 분리한 검증 표본에만 적용했다. 테스트 사진은 val2017. 구간은 같은 테스트 사진을 두 방법에서 함께 재표집한 값이다.</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">부록 · 좌표 수와 좌표의 방향</div>
-<h2>출력 수를 고정하거나 검색 순위를 보존해도 좌표 F1이 달라진다</h2>
-<p class="lead">CCA는 λ=1. 각 출력 수에서 일반 방법과 텍스트 단일 축 변형을 같은 폭으로 비교했다.</p>
-<div class="material">
-<table>
+</table><p class="result-reading">텍스트에서는 세 조건 모두 단일 축이 앞섰다. 이미지 조합의 이득은 평가할 사례에 맞춰 판독 축과 임계값을 고르는지에 따라 달라졌다.</p><p class="metric-note">재보정은 COCO train에서 분리한 검증 표본에만 적용했다. 테스트 사진은 val2017. 구간은 같은 테스트 사진을 두 방법에서 함께 재표집한 값이다.</p></section>
+<section class="slide concept-results dec-result" id="dec-result-18"><p class="eyebrow">부록 · PLS-SVD 및 CCA의 대조</p><div class="table-heading"><h2>좌표 수와 텍스트 축 고정 여부에 따른 성능</h2></div><p class="scope">CCA는 λ=1. 각 출력 수에서 일반 방법과 텍스트 단일 축 변형을 같은 폭으로 비교했다.</p><table>
 <thead>
 <tr><th>방법</th><th>256개 · 이미지 F1 / 검색 R@5</th><th>3,241개 · 이미지 F1 / 검색 R@5</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>PLS-SVD → 텍스트 단일 축 PLS</td><td>14.62 / 55.20 → 19.62 / 20.93</td><td>15.87 / 52.69 → <b>33.72</b> / 48.00</td>
+<tr><th>PLS-SVD → 텍스트 단일 축 PLS</th><td>14.62 / 55.20 → 19.62 / 20.93</td><td>15.87 / 52.69 → <b>33.72</b> / 48.00</td>
 </tr>
-<tr><td>일반 CCA → 텍스트 단일 축 CCA</td><td>17.56 / 54.16 → 24.08 / 27.03</td><td>18.88 / 50.48 → <b>33.88</b> / 51.92</td>
+<tr><th>일반 CCA → 텍스트 단일 축 CCA</th><td>17.56 / 54.16 → 24.08 / 27.03</td><td>18.88 / 50.48 → <b>33.88</b> / 51.92</td>
 </tr>
 </tbody>
-</table>
-<p class="formula"><b>같은 직교 회전</b>을 양쪽에 적용하면 사진–캡션 코사인과 검색 순위가 보존된다.<br><span>32개씩 좌표를 섞자 단일 좌표 F1은 텍스트 85.05 → 60.90, 이미지 53.64 → 42.27로 낮아졌다.</span>
-</p>
-</div>
-<p class="interpret">검색 순위가 같은 두 표현도 개념을 어느 한 좌표로 읽을 수 있는지는 크게 다를 수 있다.</p>
-<footer>표는 공식 COCO/VG 평가. 회전은 같은 COCO 이름 44개의 별도 평가. 256개 텍스트 축은 범주 주석 없이 학습 목적값 상위로 골랐다.</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">부록 · 조합의 재현성과 대안</div>
-<h2>축을 다시 학습하거나 양쪽 조합을 동시에 찾으면 어떻게 되나?</h2>
-<div class="material">
-<div class="cols">
-<div>
-<div class="item">
-<h3>SAE를 두 번 학습한 대조</h3>
-<p>같은 CLIP과 COCO 자료에서 SAE를 독립적으로 두 번 학습했다. 한 사전의 4축 조합과 가장 비슷하게 반응한 다른 사전의 조합이 같은 범주였는지 확인했다.</p>
-</div>
-<div class="stats">
-<div><strong>11 / 12</strong><span>이미지에서 같은 개념</span>
-</div>
-<div><strong>12 / 12</strong><span>텍스트에서 같은 개념</span>
-</div>
-</div>
-</div>
-<div>
-<div class="item">
-<h3>CC3M에서 양쪽 32축을 함께 찾은 대조</h3>
-<p>축 쌍을 미리 정하지 않고 2,048개 조합을 학습했다. 두 초기값에서 이미지 F1은 26.78·26.96, 텍스트 F1은 38.87·37.24, 검색 R@5는 50.60·50.65였다.</p>
-</div>
-<div class="item">
-<h3>검색만 보면 다른 선택도 가능하다</h3>
-<p>고정 축 쌍의 공통 목표 회귀는 같은 2,048개로 검색 60.14를 얻었다. 이미지·텍스트 F1은 33.14·40.04였다.</p>
-</div>
-</div>
-</div>
-</div>
-<p class="interpret">축 번호가 바뀌어도 같은 개념의 반응은 재현될 수 있다. 양쪽 조합을 자유롭게 찾는다고 기존 개념의 판독과 검색이 함께 좋아지지는 않았다.</p>
-<footer>왼쪽은 범주 주석으로 앵커를 정한 12개 물체 진단. 오른쪽은 CC3M 무주석 매핑, 공식 검출·검색 평가. 138번 기본 설정은 8,192개 좌표.</footer>
-</section>
-<section class="slide">
-<div class="eyebrow">부록 · 대상과 주변 편집의 통제</div>
-<h2>저언급 집단의 주변 비중 차이는 어떤 통제에서 남았나?</h2>
-<p class="lead">동일 픽셀 수 조건에서 저언급 − 고언급의 평균 주변 비중 차이를 계산했다. 양수이면 저언급 개념에서 주변 교체의 상대적 영향이 더 크다.</p>
-<div class="material">
-<table>
+</table><p class="result-reading"><b>회전 대조.</b> 두 모달리티에 같은 직교 회전을 적용해 검색 순위를 보존했습니다. 32개씩 좌표를 섞었을 때 단일 좌표 F1은 텍스트 85.05 → 60.90, 이미지 53.64 → 42.27로 낮아졌습니다.</p><p class="metric-note">표는 공식 COCO/VG 평가. 회전은 같은 COCO 이름 44개의 별도 평가. 256개 텍스트 축은 범주 주석 없이 학습 목적값 상위로 골랐다.</p></section>
+<section class="slide pattern-detail dec-detail"><p class="eyebrow">부록 · 축 조합의 재현성과 다른 학습 방법</p><h2>SAE를 재학습하거나 양쪽 축 조합을 함께 찾으면 어떻게 될까?</h2><div class="content"><div class="cols"><div><h3>SAE 재학습 · COCO 물체 12개</h3><p>같은 CLIP과 COCO 자료로 SAE를 두 번 독립적으로 학습했습니다. 한 사전의 4축 조합과 가장 비슷한 반응을 보인 다른 사전의 조합을 찾았습니다.</p><table><thead><tr><th>반응이 가장 비슷한 조합</th><th>이미지</th><th>텍스트</th></tr></thead><tbody><tr><th>같은 개념이었던 범주</th><td>11 / 12</td><td>12 / 12</td></tr></tbody></table></div><div><h3>CC3M 공식 평가 · 조합 2,048개</h3><p>축 쌍을 미리 정하지 않고 양쪽에서 32축씩 동시에 선택했습니다. 초기값 두 개로 반복했습니다.</p><table><thead><tr><th>매핑</th><th>이미지 F1</th><th>텍스트 F1</th><th>검색 R@5</th></tr></thead><tbody><tr><th>양측 32축 · 초기값 1</th><td>26.78</td><td>38.87</td><td>50.60</td></tr><tr><th>양측 32축 · 초기값 2</th><td>26.96</td><td>37.24</td><td>50.65</td></tr><tr><th>고정 쌍 · 공통 목표 회귀</th><td>33.14</td><td>40.04</td><td>60.14</td></tr></tbody></table><p class="finding">공통 목표 회귀는 138번의 검색 57.21을 앞섰지만 이미지·텍스트 F1은 낮았습니다.</p></div></div></div><div class="foot">왼쪽은 범주 주석으로 앵커를 정한 12개 물체 진단. 오른쪽은 CC3M 무주석 매핑, 공식 검출·검색 평가. 138번 기본 설정은 8,192개 좌표.</div></section>
+<section class="slide concept-results dec-result" id="dec-result-20"><p class="eyebrow">부록 · 이미지 편집 통제 실험</p><div class="table-heading"><h2>범주 구성과 편집 조건을 통제한 뒤의 저언급–고언급 차이</h2></div><p class="scope">동일 픽셀 수 조건에서 저언급 − 고언급의 평균 주변 비중 차이를 계산했다. 양수이면 저언급 개념에서 주변 교체의 상대적 영향이 더 크다.</p><table>
 <thead>
 <tr><th>138번에 적용한 조건</th><th>저언급 − 고언급 차이 [95%]</th>
 </tr>
 </thead>
 <tbody>
-<tr><td>전체 범주</td><td>+19.7%p [+16.3, +23.0]</td>
+<tr><th>전체 범주</th><td>+19.7%p [+16.3, +23.0]</td>
 </tr>
-<tr><td>물체 범주 안에서만 비교</td><td>+15.2%p [+10.7, +19.7]</td>
+<tr><th>물체 범주 안에서만 비교</th><td>+15.2%p [+10.7, +19.7]</td>
 </tr>
-<tr><td>유형·평균 대상 면적·학습 출현 빈도 보정</td><td>+8.2%p [+3.3, +13.0]</td>
+<tr><th>유형·평균 대상 면적·학습 출현 빈도 보정</th><td>+8.2%p [+3.3, +13.0]</td>
 </tr>
-<tr><td>2,689건에 다른 공급 사진으로 반복</td><td>+20.8%p [+16.8, +24.6]</td>
+<tr><th>2,689건에 다른 공급 사진으로 반복</th><td>+20.8%p [+16.8, +24.6]</td>
 </tr>
 </tbody>
-</table>
-</div>
-<p class="interpret">범주 구성과 면적이 격차의 일부를 설명한다. 남은 차이는 언급 빈도와 편집 민감도의 연관성이며 CLIP 사전학습의 인과 효과는 아직 확인하지 못했다.</p>
-<footer>회귀 보정은 편집 20장 이상인 저·고언급 137개 범주. 전체 편집은 대상·주변 모두 64픽셀 이상. 주변에는 다른 물체가 포함되고 대상 교체 후 윤곽 단서가 남을 수 있다.</footer>
-</section>
-</div>
-</main>  <nav class="nav" aria-label="슬라이드 이동">
+</table><p class="result-reading">범주 구성과 면적이 격차의 일부를 설명한다. 남은 차이는 언급 빈도와 편집 민감도의 연관성이며 CLIP 사전학습의 인과 효과는 아직 확인하지 못했다.</p><p class="metric-note">회귀 보정은 편집 20장 이상인 저·고언급 137개 범주. 전체 편집은 대상·주변 모두 64픽셀 이상. 주변에는 다른 물체가 포함되고 대상 교체 후 윤곽 단서가 남을 수 있다.</p></section>
+    </div>
+  </main>
+  <nav class="nav" aria-label="슬라이드 이동">
     <button id="prev" disabled>이전</button>
-    <span class="counter">1 / 20</span>
+    <span class="counter">1 / 25</span>
     <button id="next">다음</button>
   </nav>
-
+  <script src="assets/katex/katex.min.js"></script>
   <script>
-
+    document.querySelectorAll("[data-tex]").forEach(el => katex.render(el.dataset.tex, el, {throwOnError:false}));
     const slides = [...document.querySelectorAll('.slide')];
     let current = 0;
     function fit() {
@@ -558,5 +715,56 @@ figcaption{font-size:15px;line-height:20px;font-variant-numeric:tabular-nums;col
 
 
 
+<script>
+function bindTakeaways(slide, items) {
+      const chart = slide.querySelector('.results-chart, table');
+      const overlay = slide.querySelector('.takeaway-overlay');
+      const tabs = [...slide.querySelectorAll('[data-takeaway]')];
+      let active = -1;
+      function place() {
+        if (active < 0) return;
+        const p=slide.getBoundingClientRect(),scale=p.width/slide.offsetWidth;
+        const item = items[active];
+        const groups = item.focus || [item.methods.map(method =>
+          '#pooled-point-' + method + ' use, #pooled-label-' + method + ' text'
+        ).join(', ')];
+        for (const oldBox of overlay.querySelectorAll('.takeaway-highlight')) oldBox.remove();
+        for (const selectors of groups) {
+          const bounds = Array.from(chart.querySelectorAll(selectors), node => node.getBoundingClientRect());
+          const pad = 7 * scale;
+          const left = Math.min(...bounds.map(rect => rect.left)) - pad;
+          const top = Math.min(...bounds.map(rect => rect.top)) - pad;
+          const right = Math.max(...bounds.map(rect => rect.right)) + pad;
+          const bottom = Math.max(...bounds.map(rect => rect.bottom)) + pad;
+          const box = document.createElement('div');
+          box.className = 'takeaway-highlight';
+          Object.assign(box.style, {
+            left: (left - p.left) / scale + 'px', top: (top - p.top) / scale + 'px',
+            width: (right - left) / scale + 'px', height: (bottom - top) / scale + 'px'
+          });
+          overlay.prepend(box);
+        }
+      }
+      function select(index) {
+        active=index;
+        overlay.hidden=index<0;
+        tabs.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+        if(index<0)return;
+        overlay.querySelector('h3').textContent=items[index].title;
+        const ul=overlay.querySelector('ul');ul.replaceChildren();
+        items[index].bullets.forEach(text=>{const li=document.createElement('li');li.textContent=text;ul.append(li)});
+        place();
+      }
+      tabs.forEach((button,i)=>button.addEventListener('click',()=>select(active===i?-1:i)));
+      overlay.querySelector('.takeaway-close').addEventListener('click',()=>{const previous=active;select(-1);tabs[previous]?.focus()});
+      overlay.addEventListener('click',event=>{if(event.target===overlay)select(-1)});
+      addEventListener('keydown',event=>{if(event.key==='Escape'&&active>=0){event.preventDefault();const previous=active;select(-1);tabs[previous]?.focus()}});
+      addEventListener('resize',place);
+      new MutationObserver(()=>{if(!slide.classList.contains('active'))select(-1)}).observe(slide,{attributes:true,attributeFilter:['class']});
+    }
+
+bindTakeaways(document.getElementById("dec-result-7"), [{"focus": ["tbody tr:nth-child(1), tbody tr:nth-child(2)"], "title": "1. 같은 3,241개 좌표에서 이미지 F1이 15.00점 높아짐", "bullets": ["일반 CCA 18.88% → 텍스트 단일 축 CCA 33.88%.", "일반 CCA는 두 방향을 함께 최적화하고, 변형은 텍스트 축별로 이미지 방향을 독립적으로 구합니다."]}, {"focus": ["tbody tr:nth-child(2), tbody tr:nth-child(4)"], "title": "2. 이미지 F1 차이가 작아도 검색 성능은 달라짐", "bullets": ["변형 CCA와 138번의 이미지 F1 차이는 0.85점, 검색 R@5 차이는 5.30점입니다.", "138번은 양방향 예측 점수를 포함해 8,192개 좌표를 사용합니다."]}]);
+bindTakeaways(document.getElementById("dec-result-10"), [{"focus": ["tbody tr:nth-child(2)"], "title": "1. 캡션 전부가 생략해도 검출률은 6.93%p 높아짐", "bullets": ["대상이 주석에 있을 때 단일 축은 25.20%, 조합은 32.13%를 검출했습니다."]}, {"focus": ["tbody tr:nth-child(2), tbody tr:nth-child(4)"], "title": "2. 미언급 집단 안에서 주석 기준 오탐률과 순위도 함께 비교", "bullets": ["대상이 없는 사진에서 오탐률은 4.49% → 5.32%였습니다.", "임계값과 무관한 AUROC는 0.621 → 0.771이었습니다."]}]);
+</script>
 </body>
 </html>
