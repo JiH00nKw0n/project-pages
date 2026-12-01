@@ -553,7 +553,7 @@ z
 <tr><th><b>대상 없음</b></th><td><b>전부 미언급</b></td><td>4.49</td><td><b>5.32</b></td><td>오탐률 +0.83%p</td>
 </tr>
 </tbody>
-</table><p class="result-reading">미언급 사진에서 검출률과 오탐률이 함께 올랐다. 그 안에서 양성과 음성의 순위를 가르는 AUROC도 0.621 → 0.771로 올랐다.</p><p class="metric-note">같은 사진의 캡션 중 하나라도 범주를 언급하면 ‘언급’. 5,000장·25,014개 캡션. 주석 누락이 있는 경우 주석 기준 오탐에 실제 대상이 포함될 수 있다.</p><div class="takeaway-overlay" hidden aria-label="그림의 핵심 설명">
+</table><p class="result-reading">어느 캡션에도 물체 이름이 없을 때, 대칭 회귀는 단일 축보다 <b>물체가 있는 사진을 더 많이 찾았고</b>(+6.93%p), 주석에 물체가 없는 사진에도 조금 더 자주 “있다”고 답했습니다(+0.83%p).</p><p class="metric-note" style="font-size:18px">이 사진들에서 주석상 물체가 있는 사진과 없는 사진을 한 장씩 비교하면, 있는 쪽에 더 높은 점수를 준 비율도 <b>62.1% → 77.1%</b>로 올랐습니다. 모든 사진의 점수를 똑같이 높여서는 순위가 바뀌지 않으므로, 축 조합이 캡션에서 생략된 물체의 유무를 구별하는 데도 도움이 됐다고 해석할 수 있습니다.</p><div class="takeaway-overlay" hidden aria-label="그림의 핵심 설명">
           <button type="button" class="takeaway-close" aria-label="핵심 설명 닫기">닫기 ×</button>
           <div class="takeaway-highlight"></div>
           <div class="takeaway-copy" role="status" aria-live="polite"><h3></h3><ul></ul></div>
