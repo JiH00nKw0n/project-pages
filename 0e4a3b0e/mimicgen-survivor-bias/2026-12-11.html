@@ -258,7 +258,7 @@ table.low th:first-child{width:16%}table.low th:nth-child(n+2){width:42%}table.l
     <li data-section="1"><a href="#s1">연구 질문과 기여</a> <span>성공 필터링의 영향과 논문의 세 가지 기여를 정리합니다.</span></li>
     <li data-section="1-2"><a href="#s4">과거 진행 내용 · 성공 필터링에 따른 편향 분석</a> <span>성공한 시연에 남는 장면·원본 시연의 특성과 원인을 정리합니다.</span></li>
     <li data-section="1-3"><a href="#s5">과거 진행 내용 · 정책 영향 분석</a> <span>학습자료의 장면·원본 시연·조합을 바꿨을 때의 결과를 정리합니다.</span></li>
-    <li data-section="1-4"><a href="#directions">과거 진행 내용 · 방법론 초기 검증</a> <span>경로 추종과 원본 시연 혼합의 초기 결과를 보여줍니다.</span></li>
+    <li data-section="1-4"><a href="#directions">과거 진행 내용 · 방법론 초기 검증</a> <span>원본 시연 혼합의 초기 결과를 보여줍니다.</span></li>
     <li data-section="2"><a href="#last-week-progress">지난주 진행 사항</a> <span>12월 2일 보고의 요약과 논문 표 1·2·3의 구성을 정리합니다.</span></li>
 <li data-section="3"><a href="#this-week-results">금주 진행 사항</a> <span>π<sub>0.5</sub>까지 채운 최신 표 1, 비교 방법 결과, 처음 채운 표 2·3을 정리합니다.</span></li>
 
@@ -390,23 +390,8 @@ table.low th:first-child{width:16%}table.low th:nth-child(n+2){width:42%}table.l
 <details class="history-section" id="directions">
 <summary><h2>1-4. 과거 진행 내용 · 방법론 초기 검증</h2><span class="history-toggle-label"><span class="history-closed-label">펼치기</span><span class="history-open-label">접기</span></span></summary>
 <div class="history-body">
-<div class="dir-card d1">
-<h3>1-4.1 실행 오차를 반영한 경로 추종</h3>
-<ul>
-<li><strong>손과 목표 사이의 오차가 클수록 다음 목표를 덜 전진시키는 경로 추종을 적용했습니다.</strong> 기본 생성기의 실행 명령으로 학습한 정책과, 경로 추종에서 실행용 잡음을 더하기 전의 명령을 정답으로 기록해 학습한 정책을 비교했습니다.</li>
-<li><strong>먼 장면에서는 네 과제 모두 생성 성공률이 높아지고, 학습에 사용한 성공 시연의 위치·회전 추적 오차가 줄었습니다.</strong> 물체 거리가 0.80 m 이하인 장면을 가까운·중간·먼 구간으로 나눠 비교했습니다.</li>
-<li><strong>먼 장면의 정책 성공률은 Coffee, Threading, Stack Three에서 높아졌고, Square에서는 높아지지 않았습니다.</strong> 정책의 추적 오차도 모든 과제에서 일관되게 줄지는 않았습니다.</li>
-</ul>
-<figure class="method-illustration"><img src="assets/2026-10-15/path-following-vs-trajectory-tracking.png" alt="같은 기준 경로에서 궤적 추종과 경로 추종의 손 움직임을 겹쳐 그린 개념도"><figcaption><strong>그림 14. 목표를 정하는 방식에 따른 손 움직임과 추적 오차의 차이입니다.</strong> 기본 생성기(빨강)는 손이 뒤처져도 정해진 다음 목표를 명령합니다. 경로 추종(파랑)은 현재 오차가 클수록 다음 목표를 덜 전진시킵니다. T = 1에서 목표를 조절한 차이가 이후 손 움직임과 추적 오차에 어떻게 이어지는지 보여줍니다.</figcaption></figure>
-<section id="direction1-result-comparison">
-<figure id="direction1-generation-success"><img loading="lazy" src="assets/2026-10-15/direction1-comparison/generation-success.png" alt="거리 구간별 데이터 생성 성공률입니다."/><figcaption><strong>그림 14-1. 거리 구간별 데이터 생성 성공률입니다.</strong> 회색은 기본 생성기, 파랑은 제안 방법입니다. 각 구간의 전체 생성 시도 중 성공한 비율을 나타냅니다. 잡음 전 명령은 학습 정답만 바꾸므로 생성 쪽 지표에는 제안 방법의 원래 생성 자료를 사용했습니다.</figcaption></figure>
-<figure id="direction1-generation-error"><img loading="lazy" src="assets/2026-10-15/direction1-comparison/generation-error.png" alt="학습에 사용한 성공 시연의 생성 중 위치·회전 추적 오차입니다."/><figcaption><strong>그림 14-2. 학습에 사용한 성공 시연의 생성 중 추적 오차(TE)입니다.</strong> 왼쪽은 위치 오차(mm), 오른쪽은 회전 오차(도)이며, 작을수록 명령한 목표를 잘 따라간 것입니다. 실패한 생성 시도는 포함하지 않았습니다. 선은 거리 구간별 평균을 연결하며, 패널마다 세로축 범위가 다릅니다.</figcaption></figure>
-<figure id="direction1-policy-success"><img loading="lazy" src="assets/2026-10-15/direction1-comparison/policy-success.png" alt="거리 구간별 정책 성공률입니다."/><figcaption><strong>그림 14-3. 거리 구간별 정책 성공률입니다.</strong> 회색은 기본 생성기의 실행 명령으로 학습한 정책, 파랑은 제안 방법의 잡음 전 명령으로 학습한 정책입니다. 막대는 일곱 학습 시드의 평균, 오차 막대는 시드 간 표준편차입니다.</figcaption></figure>
-<figure id="direction1-policy-error"><img loading="lazy" src="assets/2026-10-15/direction1-comparison/policy-error.png" alt="평가 중 정책이 명령한 목표와 한 단계 실행 후 손 사이에 남은 추적 오차입니다."/><figcaption><strong>그림 14-4. 정책 실행 중 위치·회전 추적 오차(TE)입니다.</strong> 왼쪽은 위치 오차(mm), 오른쪽은 회전 오차(도)입니다. 회색은 기본 생성기의 실행 명령 정책, 파랑은 제안 방법의 잡음 전 명령 정책입니다. 성공·실패 실행을 모두 포함했으며, 점은 일곱 학습 시드의 평균입니다. 패널마다 세로축 범위가 다릅니다.</figcaption></figure>
-</section>
-</div>
 <div class="dir-card d2">
-<h3>1-4.2 원본 시연의 품질과 다양성을 고려한 혼합</h3>
+<h3>1-4.1 원본 시연의 품질과 다양성을 고려한 혼합</h3>
 <ul>
 <li><strong>생성 성공률이 낮은 원본을 버리는 대신, 생성 성공률이 높은 원본의 동작을 일부 섞었습니다.</strong> 두 시연의 같은 하위작업에서 손 위치와 방향을 섞는 믹스업을 적용했습니다.</li>
 <li><strong>원본을 그대로 쓰는 방식, 무작위 원본을 5% 섞는 방식, 생성 성공률이 높은 원본을 20% 섞는 방식을 비교했습니다.</strong> 생성 성공률이 높은 원본을 섞는 방식은 높은 원본 자체는 그대로 사용했습니다.</li>
@@ -421,15 +406,12 @@ table.low th:first-child{width:16%}table.low th:nth-child(n+2){width:42%}table.l
 <h3>논문의 논리</h3>
 <p><strong>성공한 시연만 학습에 사용하면, 원본 시연에서 물체의 위치와 방향을 크게 바꾼 장면이 학습 자료에 적게 남는 문제가 있음.</strong> 생성 과정에서의 성공·실패에 따라 학습 자료에 포함되는 장면과 원본 데모의 비중이 함께 달라짐. 그 결과 장면 다양성과 스킬 다양성이 저해됨.</p>
 <ol>
-<li><strong>변형이 큰 장면이 적게 남음.</strong> 물체의 위치와 방향을 크게 바꾸면 생성에 더 자주 실패함. 이때 로봇 손이 목표 자세로 이동하는 구간에서 발생하는 추적 오차가 주요 원인으로 관찰됨.</li>
+<li><strong>변형이 큰 장면이 적게 남음.</strong> 물체의 위치와 방향을 크게 바꾸면 생성에 더 자주 실패함.</li>
 <li><strong>일부 원본의 움직임이 더 많이 남음.</strong> 새로운 장면으로 변형했을 때 더 자주 성공하는 원본 데모가 성공 데이터에서 차지하는 비중이 커짐. 따라서 장면뿐 아니라 학습할 움직임도 일부 원본에 집중될 수 있음.</li>
 </ol>
-<p><strong>그렇다면 장면 다양성과 스킬 다양성을 어떻게 높일 수 있을까?</strong> 여기서 스킬 다양성은 같은 조작을 성공시키는 움직임의 다양성을 뜻함. 목표는 원본 데모를 같은 비율로 사용하는 것이 아니라, <strong>주어진 원본을 활용해 더 다양한 장면에서 여러 방식의 성공적인 움직임을 만드는 것임.</strong> 이를 위해 두 방법을 검토함.</p>
-<ol>
-<li><strong>여러 원본의 움직임을 혼합해 성공 가능한 움직임을 만듦.</strong> 원본 하나를 선택해 변형하는 방식에서는 생성 성공 여부가 선택한 원본의 움직임에 영향을 받음. 여러 원본의 움직임을 조합하면 단일 원본으로는 성공하기 어려웠던 장면에서도 성공하는 움직임을 만들 수 있다는 가설을 세움. 이를 위해 현재 장면에서 각 원본의 생성 성공률을 예측하고, 예측 성공률이 평균 이상인 원본을 그 성공률에 비례해 혼합함.</li>
-<li><strong>추적 오차에 따라 목표의 진행 속도를 조절함.</strong> 로봇 손이 현재 목표를 따라가지 못한 상태에서 다음 목표를 계속 명령하면 이동 구간의 오차가 커질 수 있음. 실제 손 자세와 목표 자세 사이의 오차가 클수록 경로 위에서 목표를 전진시키는 속도를 줄여, 변형이 큰 장면에서도 계획한 움직임을 더 정확히 실행하도록 함.</li>
-</ol>
-<p><strong>두 방법을 통해 기존에 생성하기 어려웠던 장면에서 성공 시연이 늘어나는지, 성공한 움직임의 다양성이 높아지는지 확인하고자 함.</strong> 이어서 이렇게 확보한 자료로 학습한 정책이 변형이 큰 장면에서도 더 높은 성공률을 보이는지 검증하고자 함.</p>
+<p><strong>그렇다면 장면 다양성과 스킬 다양성을 어떻게 높일 수 있을까?</strong> 여기서 스킬 다양성은 같은 조작을 성공시키는 움직임의 다양성을 뜻함. 목표는 원본 데모를 같은 비율로 사용하는 것이 아니라, <strong>주어진 원본을 활용해 더 다양한 장면에서 여러 방식의 성공적인 움직임을 만드는 것임.</strong> 이를 위해 여러 원본의 움직임을 혼합하는 방법(SkillMix)을 제안함.</p>
+<p><strong>여러 원본의 움직임을 혼합해 성공 가능한 움직임을 만듦.</strong> 원본 하나를 선택해 변형하는 방식에서는 생성 성공 여부가 선택한 원본의 움직임에 영향을 받음. 여러 원본의 움직임을 조합하면 단일 원본으로는 성공하기 어려웠던 장면에서도 성공하는 움직임을 만들 수 있다는 가설을 세움. 이를 위해 실제로 섞은 시도까지 학습한 모형으로 혼합 비율에 따른 생성 성공 확률을 예측하고, 그 확률이 가장 높은 비율로 원본을 혼합함.</p>
+<p><strong>이 방법을 통해 기존에 생성하기 어려웠던 장면에서 성공 시연이 늘어나는지, 성공한 움직임의 다양성이 높아지는지 확인하고자 함.</strong> 이어서 이렇게 확보한 자료로 학습한 정책이 변형이 큰 장면에서도 더 높은 성공률을 보이는지 검증하고자 함.</p>
 </section>
 
 <section id="last-week-progress">
