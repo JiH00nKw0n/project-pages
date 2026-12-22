@@ -683,6 +683,26 @@
 #why-latent .study a {color:#334b65;font-size:22px;line-height:1.45;font-weight:550;text-underline-offset:4px;text-decoration-thickness:1px}
 #why-latent ul {margin-top:18px;padding-left:1.25em;font-size:22px;line-height:1.6}
 #why-latent li+li {margin-top:8px}
+
+#word23 .pair23 {grid-template-columns:1fr 1fr;margin-top:22px}
+#word23 .pair23>div+div{padding-left:25px}
+#word23 :is(th,td){padding-block:16px}
+#word23 .eq23 {margin:16px auto 0}
+#rotate23 .steps23 {margin-top:17px}
+#rotate23 .steps23 h3 {font-size:23px}
+#rotate23 .eq23 {margin:14px auto;padding:10px 23px}
+#scale23 .eq23 {margin:18px auto;font-size:24px}
+#scale23 h2,#prior23 h2 {font-size:32px}
+#prior23 .pair23 {margin-top:19px;gap:0}
+#prior23 .pair23>div:first-child {padding-right:26px}
+#prior23 .pair23>div+div {padding-left:26px}
+#prior23 .eq23 {margin:8px auto 10px;padding:12px 0;background:#f8f3f4;font-size:21px}
+#prior23 .pair23>div+div .eq23 {background:#ecf4fb}
+#prior23 .pair23 p,#prior23 li {font-size:20px;line-height:1.44}
+#prior23 .prior-build {margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+#prior23 ol {padding-left:1.35em}
+#prior23 li+li {margin-top:6px}
+#prior23 .end23 {padding-top:13px}
 </style></head>
 <body>
   <main class="deck">
@@ -1159,7 +1179,9 @@ z
 <div class="eq23 strong23" data-tex="\displaystyle x_n=D_xz_n+\epsilon_n^x,\qquad y_n=D_yh_n+\epsilon_n^y,\qquad h_n=z_n\odot r_n"></div><div class="pair23" style="margin-top:6px"><div><h3>기댓값 단계 · 어떤 상태가 관측값을 설명할까?</h3>
 <p>현재 생성 행렬과 등장·언급 확률을 <span data-tex="\theta"></span>로 정의. 관측한 활성값 <span data-tex="x_n,y_n"></span>을 바탕으로 각 개념이 부재, 생략, 언급 중 어느 상태일지 확률을 계산</p><div class="eq23" data-tex="\displaystyle \gamma_n(z,h)=P_\theta(z_n=z,h_n=h\mid x_n,y_n)"></div><p>자주 함께 나타나는 개념을 반영하기 위해 두 개념의 동시 등장 확률도 계산에 사용</p></div>
 <div><h3>최대화 단계 · 어떤 계수가 관측값을 잘 설명할까?</h3>
-<p>각 상태의 확률로 활성값 복원 오차에 가중치를 주고, 이 오차를 줄이도록 생성 행렬을 갱신</p><div class="eq23" data-tex="\displaystyle q_\ell=\frac{\sum_n \mathbb E_{\gamma_n}[h_{n\ell}]}{\sum_n\mathbb E_{\gamma_n}[z_{n\ell}]}"></div><p>개념 <span data-tex="\ell"></span>이 존재할 때 언급될 확률 <span data-tex="q_\ell"></span>은 추정한 언급 횟수를 존재 횟수로 나눠 갱신</p></div></div><p class="end23"><b>기댓값 최대화 알고리즘(EM)</b>으로 두 단계를 반복. <span data-tex="\epsilon^x,\epsilon^y"></span>는 개념만으로 설명되지 않는 잡음으로, 서로 독립인 정규분포를 따른다고 가정</p>
+<p>각 상태의 확률로 활성값 복원 오차에 가중치를 주고, 이 오차를 줄이도록 생성 행렬을 갱신</p>
+<div class="eq23" style="font-size:23px" data-tex="\displaystyle q_\ell=P(h_{n\ell}=1\mid z_{n\ell}=1),\quad \hat q_\ell=\frac{\sum_n \mathbb E_{\gamma_n}[h_{n\ell}]}{\sum_n\mathbb E_{\gamma_n}[z_{n\ell}]}"></div>
+<p>추정한 언급 횟수를 존재 횟수로 나눠 언급 확률 <span data-tex="q_\ell"></span>을 갱신. 다음 기댓값 단계에서 이 확률로 생략과 부재를 구별</p></div></div><p class="end23"><b>기댓값 최대화 알고리즘(EM)</b>으로 두 단계를 반복. <span data-tex="\epsilon^x,\epsilon^y"></span>는 개념만으로 설명되지 않는 잡음으로, 서로 독립인 정규분포를 따른다고 가정</p>
 </section>
 
 <section class="slide focus23" id="readout23">
@@ -1216,44 +1238,58 @@ z
   </div>
 </section>
 <section class="slide focus23" id="word23">
-  <p class="eyebrow">실제 관측 정보 활용 · 캡션 단어와 사진 속 위치</p>
-  <h2>원본 캡션에서 단어의 등장 여부를 확인하고 이미지에서 영역별 단어 점수 산출</h2>
-<p class="intro23">잠재 개념의 언급 여부 <span data-tex="h_n"></span>을 추정하는 대신 CC3M에서 고른 단어 4,096개에 대해 <b>캡션에 해당 단어가 쓰였는지</b>와 <b>사진의 어느 부분이 단어와 잘 맞는지</b>를 따로 기록</p>
-<div class="pair23"><div><h3>캡션의 단어 등장 여부</h3>
-<p>CC3M 2,324,763쌍에서 각 단어를 소문자로 바꾼 뒤 캡션에 있으면 1, 없으면 0으로 기록</p>
-<h3 style="margin-top:24px">이미지의 영역별 단어 점수</h3>
-<p>사진 36,864장을 각각 49개 영역으로 나누고, 이미지와 단어를 비교하는 CLIP으로 영역별 점수를 계산. 한 영역이라도 점수가 높으면 사진의 점수도 높아지도록 결합</p></div>
-<div><h3>실제 CC3M 한 쌍에서 얻은 값</h3>
-<table><thead><tr><th>단어</th><th>캡션에 등장</th><th>사진의 영역 점수</th></tr></thead><tbody><tr><td lang="en">monkey</td><td>1</td><td><span class="meter" style="--p:80.7%"></span>0.807</td></tr><tr><td lang="en">tree</td><td>1</td><td><span class="meter" style="--p:37.4%"></span>0.374</td></tr><tr><td lang="en">branch</td><td>1</td><td><span class="meter" style="--p:19.1%"></span>0.191</td></tr><tr><td lang="en">monkeys</td><td>0</td><td><span class="meter" style="--p:100.0%"></span>1.000</td></tr></tbody></table><p class="note23">CC3M 표본 1,695,159에서 측정</p></div></div>
+  <p class="eyebrow">원자료 활용 · 사진과 캡션에서 단어별로 기록한 두 값</p>
+  <h2>캡션에 단어가 등장했는지, 사진의 각 영역이 그 단어와 얼마나 잘 맞는지 측정</h2>
+  <p class="intro23">CC3M에서 고른 단어 4,096개에 대해 <b>캡션의 단어 등장 여부</b>와 <b>사진의 단어별 점수</b>를 기록. 이후 회귀를 학습할 때 두 자료를 같은 단어로 연결</p>
+<div class="pair23"><div><h3>캡션에서 단어의 등장 여부 기록</h3>
+<p>CC3M 2,324,763쌍에서 캡션을 소문자로 바꾼 뒤 단어 <span data-tex="w"></span>가 있으면 1, 없으면 0으로 기록</p>
+<h3 style="margin-top:20px">49개 영역을 결합한 단어별 사진 점수 <span data-tex="S_w"></span> 정의</h3>
+<p>사진 36,864장에서 CLIP의 <span data-tex="7\times7"></span> 영역별 특징을 추출. 각 영역 <span data-tex="r"></span>에서 단어 4,096개와의 코사인 유사도에 CLIP의 배율을 곱한 뒤, 소프트맥스를 적용해 영역별 단어 점수 <span data-tex="p_{r,w}"></span>를 계산. 단어 <span data-tex="w"></span>의 사진 점수를 아래와 같이 정의</p><div class="eq23 strong23" data-tex="\displaystyle S_w=1-\prod_{r=1}^{49}(1-p_{r,w})"></div></div><div><h3>실제 이미지·캡션 한 쌍에서 얻은 값</h3><table><thead><tr><th>단어</th><th>캡션에 등장</th><th>49개 영역의 결합 점수</th></tr></thead><tbody><tr><td lang="en">monkey</td><td>1</td><td><span class="meter" style="--p:80.7%"></span>0.807</td></tr><tr><td lang="en">tree</td><td>1</td><td><span class="meter" style="--p:37.4%"></span>0.374</td></tr><tr><td lang="en">branch</td><td>1</td><td><span class="meter" style="--p:19.1%"></span>0.191</td></tr><tr><td lang="en">monkeys</td><td>0</td><td><span class="meter" style="--p:100.0%"></span>1.000</td></tr></tbody></table></div></div>
 </section>
 
 <section class="slide focus23" id="prior23">
-  <p class="eyebrow">이미지 조합 학습 · 영역 점수를 회귀에 반영하는 방법</p>
-  <h2>이미지 영역별 단어 점수를 활용한 회귀 계수 추정</h2>
-<p class="intro23">대칭 회귀에서 <b>이미지로 텍스트 특징의 활성 여부를 예측하는 방향</b>에만 영역 점수를 반영</p>
-<div class="steps23"><span>01</span><div><h3>단어별 영역 점수를 예측하는 이미지 특징의 조합 학습</h3><p>단어마다 이미지 SAE 활성값으로 영역 점수를 예측하는 회귀 계수를 계산</p></div></div>
-<div class="steps23"><span>02</span><div><h3>텍스트 특징과 관련된 단어의 계수로 기준 계수 <span data-tex="F_0"></span> 구성</h3><p>텍스트 특징의 활성 여부와 단어 등장 여부의 상관계수가 양수인 단어만 선택. 상관계수가 클수록 해당 단어의 계수를 더 크게 반영하고, 예측 점수의 분산을 기준 회귀에 맞춤</p></div></div>
-<div class="eq23 strong23" data-tex="\displaystyle F^*=\arg\min_F\ \frac1N\lVert XF-H_y\rVert_F^2+\lambda\lVert F-F_0\rVert_F^2"></div><p><span data-tex="X"></span>는 이미지 활성값, <span data-tex="H_y"></span>는 텍스트 특징의 활성 여부에서 열 평균을 뺀 값. 기준 회귀는 <span data-tex="F_0=0"></span>을 사용하고, 여기서는 <b>영역 점수로 구한 계수에서 멀어질수록</b> 더 큰 벌점을 부여</p><p class="end23"><b>이미지 F1은 34.73%에서 35.18%로 상승.</b>　텍스트 조합을 바꾸지 않아 텍스트 F1은 47.19%로 동일</p>
+  <p class="eyebrow">원자료 활용 1 · 기존 대칭 회귀와의 비교</p>
+  <h2>텍스트 특징의 활성 여부는 그대로 예측하고, 회귀 계수에 벌점을 주는 기준만 변경</h2>
+  <p class="intro23"><b>13쪽의 대칭 회귀</b>　이미지 활성값 <span data-tex="X"></span>로 텍스트 특징의 활성 여부에서 평균을 뺀 값 <span data-tex="H_y"></span>를 예측하는 <b>계수 <span data-tex="W_{xy}"></span>의 학습 방식만 변경</b>. 반대 방향의 <span data-tex="W_{yx}"></span>와 <span data-tex="A,B,M"></span>의 구성 방식은 그대로 유지</p>
+  <div class="pair23">
+    <div>
+      <h3>기존 회귀 · 계수의 기준은 0</h3>
+      <div class="eq23" data-tex="\displaystyle W_{xy}=\arg\min_W\,\frac1N\lVert XW-H_y\rVert_F^2+{\color{#812139}\lambda_x\lVert W\rVert_F^2}"></div>
+      <p>계수 <span data-tex="W"></span>가 <b class="red23">0에서 멀어질수록</b> 벌점을 부여. 텍스트 특징의 활성 여부를 예측하는 데 도움이 적은 이미지 특징의 가중치를 줄임</p>
+    </div>
+    <div>
+      <h3 class="blue23">이번 회귀 · 계수의 기준은 시각 단서로 구한 <span data-tex="W_0"></span></h3>
+      <div class="eq23" data-tex="\displaystyle W_{xy}=\arg\min_W\,\frac1N\lVert XW-H_y\rVert_F^2+{\color{#165da7}\lambda_x\lVert W-W_0\rVert_F^2}"></div>
+      <p>계수 <span data-tex="W"></span>가 <b class="blue23">기준 계수 <span data-tex="W_0"></span>에서 멀어질수록</b> 벌점을 부여. 캡션에서 물체가 빠져도 사진에 남은 시각 단서를 이미지 조합에 반영하려는 목적</p>
+    </div>
+  </div>
+  <div class="prior-build">
+    <h3>29쪽에서 기록한 두 값으로 <span data-tex="W_0"></span>를 어떻게 구할까?</h3>
+    <ol>
+      <li><b>사진의 단어별 점수</b>　이미지 SAE 활성값으로 각 단어의 영역 결합 점수 <span data-tex="S_w"></span>를 예측하는 회귀 계수를 학습</li>
+      <li><b>캡션의 단어 등장 여부</b>　텍스트 특징마다 활성 여부와 단어 등장 여부의 상관계수가 양수인 단어를 선택. 상관계수를 가중치로 단어별 회귀 계수를 더한 뒤 조합 점수의 분산을 기존 회귀에 맞춤</li>
+    </ol>
+  </div>
+  <p class="end23"><b>이미지 F1은 34.73%에서 35.18%로 상승.</b>　텍스트 F1은 47.19%로 유지</p>
 </section>
 
 <section class="slide focus23" id="rotate23">
-  <p class="eyebrow">개념 검출 · 캡션 단어를 기준으로 조합의 방향을 정하는 방법</p>
-  <h2>캡션에 등장한 단어를 기준으로 이미지·텍스트 조합에 공통 직교 회전 적용</h2>
-<p class="intro23">대칭 회귀의 8,192개 조합 중 <b>텍스트 특징 하나와 그 특징을 예측하는 이미지 조합</b>이 짝을 이룬 4,096개만 회전. 반대 방향으로 학습한 나머지 조합은 유지</p>
-<div class="eq23 strong23" data-tex="\displaystyle \min_{Q^\top Q=I}\ \lVert UQ-W\rVert_F^2+\lVert VQ-W\rVert_F^2"></div><p>회전할 이미지·텍스트 점수를 각각 전체 제곱평균의 제곱근으로 나눈 행렬을 <span data-tex="U,V"></span>로, 단어 등장 여부를 단어별로 표준화한 행렬을 <span data-tex="W"></span>로 정의. <b>같은 번호의 조합이 같은 단어를 예측하도록</b> 직교행렬 <span data-tex="Q"></span>를 추정</p>
-<div class="pair23"><div><h3>왜 개념 검출은 달라질까?</h3>
-<p>회전으로 여러 텍스트 특징이 한 점수로 묶임. 개념마다 조합 하나로 검출하므로, 새 조합이 해당 개념을 더 잘 구별하면 F1이 높아짐</p></div>
-<div><h3>왜 검색은 그대로일까?</h3>
-<p>두 벡터에 같은 직교행렬을 곱하면 내적과 길이가 보존되므로 코사인 유사도와 검색 순위도 유지됨</p></div></div><p class="end23"><b>텍스트 F1은 47.19%에서 53.53%로 6.34%p 상승.</b>　이미지 F1은 35.18%에서 35.47%로 상승하고 검색 R@5는 57.88%로 유지</p>
+  <p class="eyebrow">원자료 활용 2 · 캡션의 단어 등장 여부</p>
+  <h2>같은 단어에 반응하도록 이미지와 텍스트의 조합을 함께 회전</h2>
+  <p class="intro23">30쪽에서 이미지 특징은 여러 개를 묶었지만, 그 상대는 여전히 <b>텍스트 특징 하나</b>임. 한 단어에 대한 반응이 여러 텍스트 특징에 흩어져 있다면, 단어를 기준으로 모아 조합 하나로 검출하기 쉽게 만들 수 있을까?</p>
+<div class="steps23"><span>01</span><div><h3>캡션마다 기록한 단어 등장 여부를 양쪽의 공통 목표로 사용</h3><p>29쪽의 <i>monkey</i>처럼 각 단어가 캡션에 등장했는지 기록한 0과 1을 단어별로 표준화해 <span data-tex="W"></span>를 구성. 같은 단어가 등장한 표본에서 양쪽의 같은 번호 조합이 함께 높은 점수를 내도록 설정</p></div></div>
+<div class="steps23"><span>02</span><div><h3>대칭 회귀의 8,192개 조합 중 이미지로 텍스트 특징을 예측한 4,096쌍만 회전</h3><p>이미지에서 예측한 점수와 이에 대응하는 텍스트 점수를 각각 전체 제곱평균의 제곱근으로 나눠 <span data-tex="U,V"></span>로 정의. 두 점수를 같은 방식으로 섞어 <span data-tex="W"></span>에 가깝게 만드는 직교행렬 <span data-tex="Q"></span>를 구함</p></div></div>
+<div class="eq23 strong23" data-tex="\displaystyle \min_{Q^\top Q=I}\ \lVert UQ-W\rVert_F^2+\lVert VQ-W\rVert_F^2"></div><p><b>회전 후 텍스트 특징도 여러 개를 조합.</b>　같은 직교행렬을 양쪽에 곱하므로 검색에 쓰는 코사인 유사도는 그대로 유지</p><p class="end23"><b>텍스트 F1은 47.19%에서 53.53%로 상승.</b>　이미지 F1은 35.18%에서 35.47%로 상승하고 검색 R@5는 57.88%로 유지</p>
 </section>
 
 <section class="slide focus23" id="scale23">
-  <p class="eyebrow">이미지와 캡션 검색 · 같은 번호의 조합에서 점수의 분산을 맞추는 방법</p>
-  <h2>이미지·텍스트 조합별 점수의 분산 조정을 통한 검색 성능 개선</h2>
-<p class="intro23">같은 번호의 조합도 이미지와 텍스트에서 점수가 퍼진 정도가 다를 수 있음. CC3M에서 조합 <span data-tex="j"></span>의 두 분산을 <span data-tex="s_j,t_j"></span>로 구하고, <b>한쪽에서 나눈 배율을 다른 쪽에 곱해</b> 두 분산을 맞춤</p>
-<div class="eq23 strong23" data-tex="\displaystyle \frac{s_j}{d_j^2}=t_jd_j^2,\qquad d_j=\left(\frac{s_j}{t_j}\right)^{1/4},\qquad D=\operatorname{diag}(d_1,\ldots,d_r)"></div><div class="pair23" style="margin-top:7px"><div><h3>검색에 사용하는 벡터의 길이 변화</h3><div class="eq23" data-tex="\displaystyle A^\prime=AD^{-1},\quad B^\prime=BD,\quad A^\prime B^{\prime\top}=AB^\top"></div><p>두 벡터의 내적은 보존되지만 길이는 달라짐. 내적을 두 길이의 곱으로 나눈 코사인 유사도가 달라져 검색 순위도 바뀔 수 있음</p></div>
-<div><h3>개념 검출에 사용하는 조합별 점수의 표준화</h3><p>조합 점수에 양수를 곱해도 표준화하면 같은 값이 됨. 실제로 이미지 171개와 텍스트 170개 개념 모두에서 <b>선택한 조합과 정답·오답 수가 일치</b></p>
-<p class="note23">분산이 거의 0인 경우에는 계산에 1을 사용</p></div></div><p class="end23"><b>회전 후 분산을 맞추자 검색 R@5가 57.88%에서 63.91%로 상승.</b>　단어와 영역 점수를 쓰지 않은 기준 회귀에서도 분산만 맞추면 57.21%에서 63.31%로 상승</p>
+  <p class="eyebrow">검색 점수 조정 · 회전 후의 조합 점수만 사용</p>
+  <h2>이미지와 텍스트에서 같은 조합의 점수가 퍼지는 정도를 맞춰 검색 성능 개선</h2>
+  <p class="intro23">31쪽의 회전은 검색 순위를 그대로 유지함. 그런데 같은 조합도 한쪽에서만 점수의 변동이 크면 그쪽 벡터의 길이에 더 크게 반영됨. <b>단어 기록을 다시 쓰지 않고</b> 학습 표본에서 측정한 점수의 분산으로 양쪽의 척도를 맞춤</p>
+<div class="pair23"><div><h3>어떤 값을 다시 계산할까?</h3>
+<p>회전 후 8,192개 조합을 모두 사용. 조합 <span data-tex="j"></span>마다 CC3M 표본 전체에서 이미지 점수의 분산 <span data-tex="s_j"></span>와 텍스트 점수의 분산 <span data-tex="t_j"></span>를 계산</p><div class="eq23 strong23" data-tex="\displaystyle \frac{s_j}{d_j^2}=t_jd_j^2,\qquad d_j=(s_j/t_j)^{1/4}"></div><p>이미지 점수는 <span data-tex="d_j"></span>로 나누고, 텍스트 점수에는 <span data-tex="d_j"></span>를 곱해 두 분산을 일치시킴</p></div>
+<div><h3>대응 행렬이 같아도 검색이 달라지는 이유</h3>
+<p>배율을 대각선에 둔 행렬을 <span data-tex="D"></span>로 정의. 두 조합 행렬에 서로 역수인 배율을 적용하므로 대응 행렬 <span data-tex="M"></span>과 내적은 그대로 유지</p><div class="eq23 strong23" data-tex="\displaystyle (AD^{-1})(BD)^\top=AB^\top=M"></div><p>코사인 유사도는 내적을 <b>두 벡터 길이의 곱</b>으로 나눠 계산하므로, 길이가 달라지면 검색 순위도 바뀔 수 있음</p></div></div><p class="end23"><b>분산 조정만으로 검색 R@5가 57.88%에서 63.91%로 상승.</b>　단어와 영역 점수를 쓰지 않은 대칭 회귀에서도 57.21%에서 63.31%로 상승. 개념 검출에서는 각 조합을 표준화해 이미지·텍스트 F1 모두 그대로 유지</p>
 </section>
 
 <section class="slide focus23" id="results23">
